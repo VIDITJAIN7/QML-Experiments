@@ -1,6 +1,6 @@
 # Paper-comparison benchmark
 
-The MNIST defense uses the published peer-trust calibration with **trust power 0.75**. The benchmark loads the complete calibrated defense settings and retains the dataset and evaluation settings from the parent protocol. CIFAR-10 uses its existing 1.0 calibration. FedAvg uses an unweighted mean. The original paper-comparison grid and the 100-round training protocol are preserved. [MNIST calibration](../Results_and_Graphs/Non_persistent_attackers_tuned_def/protocol.json) · [Historical benchmark protocol](../Results_and_Graphs/paper_comparison/protocol.json)
+The MNIST defense uses the published peer-trust calibration with **trust power 0.75**. The benchmark loads the complete calibrated defense settings and retains the dataset and evaluation settings from the parent protocol. CIFAR-10 uses its existing 1.0 calibration. FedAvg uses an unweighted mean. Attack-condition training uses the original paper-comparison grid and 100-round protocol. [MNIST calibration](../Results_and_Graphs/Non_persistent_attackers_tuned_def/protocol.json) · [Historical benchmark protocol](../Results_and_Graphs/paper_comparison/protocol.json)
 
 | Files | Role |
 | --- | --- |
@@ -11,4 +11,22 @@ The MNIST defense uses the published peer-trust calibration with **trust power 0
 
 New run files, tables and graphs go under [results/](results/), relative to this directory, including when the scripts are invoked from another working directory. Source datasets and published calibration files are still read from the repository root. Every local paper-comparison run records its aggregation method. Defended runs also record their trust exponent and calibration identity in the run metadata, checkpoints and completion marker.
 
-The scheduler reports local and historical completions separately. It skips completed historical jobs when deciding what to submit. The comparison plotter reads only local measurements and checks the calibration before plotting them. On a checkout with all 685 historical MNIST completions, the benchmark writes its calibration record and schedules zero fresh MNIST jobs. Any new measurements stay separate from the [archived 1.0 results](../Results_and_Graphs/paper_comparison).
+## Paired MNIST clean baselines
+
+The MNIST benchmark starts or resumes ten clean trajectories using the project's memory-guarded control trainer. FedAvg (defense OFF) and calibrated peer trust (defense ON, 0.75) each use seeds 1–5, zero malicious clients, zero activation and 100 rounds. Each seed is assigned the same backend for both arms. Completed local controls are validated and reused. On a full checkout, the 680 historical MNIST attack-condition jobs remain archived. The ten controls are shared across circuit families and activation levels.
+
+With the [Linux training environment](../Experiments/mnist_trust_grid/README.md) active, run the following from the repository root to train just those baselines and refresh the plots.
+
+```bash
+python exp_main/paper_comparison.py mnist --baselines-only
+```
+
+Control logs, checkpoints and raw round measurements are saved in `exp_main/results/controls/`. Plots use one dotted line for each clean baseline and shading for ±1 sample standard deviation. Each published round mean requires all five seed IDs. Both clean curves appear in every MNIST comparison panel.
+
+Under `exp_main/results/graphs/mnist/`, the `activation_050`, `activation_090` and `activation_100` directories contain one figure per circuit family, with separate OFF/ON panels for the six malicious-client percentages (5%, 10%, 20%, 30%, 40%, 50%). The report reads available local measurements. Broader plotting coverage does not add training jobs. `graphs/mnist_fraction_coverage.csv` lists the completed and missing seeds by condition. `graphs/plotted_means.csv` records the per-round mean and sample SD in percentage points.
+
+To regenerate the reports from existing local files:
+
+```bash
+python exp_main/plot_paper_comparison.py
+```

@@ -61,23 +61,31 @@ def draw_figure(attack, groups, output, rho, expected_seeds, clients):
              f"MNIST  |  {clients} clients  |  Attack activation rho = {rho:.0%}  |  "
              f"Mean of {expected_seeds} completed seeds per line",
              fontsize=15, color="#435365")
-    baseline = groups[(attack, 0., "fedavg")]
-    baseline_y = [float(r["test_accuracy_mean"]) for r in baseline]
+    baselines = (("fedavg", "#20272e", "Clean FedAvg"),
+                 ("defense", "#a61169", "Clean peer trust"))
     for ax, arm, title in zip(axes, ("fedavg", "defense"),
                               ("Without defence: FedAvg", "With peer-trust defence")):
         endpoints = []
-        for q, color, marker in zip(Q_VALUES, COLORS, MARKERS):
+        for q, color, marker in zip(Q_VALUES[1:], COLORS[1:], MARKERS[1:]):
             rows = groups[(attack, q, arm)]
             x = [int(r["round"]) for r in rows]
             y = [float(r["test_accuracy_mean"]) for r in rows]
             ax.plot(x, y, color=color, lw=2.6, alpha=.96, marker=marker,
                     markevery=(3 + Q_VALUES.index(q), 14), ms=5.8,
                     markeredgecolor="white", markeredgewidth=.7, zorder=3)
-            if not (arm == "fedavg" and q == 0):
-                endpoints.append((y[-1], f"q={q:.0%}: {y[-1]:.1f}%", color))
-        ax.plot(range(1, 101), baseline_y, color="#111111", lw=2.8,
-                linestyle=(0, (5, 3)), zorder=5)
-        endpoints.append((baseline_y[-1], f"Clean: {baseline_y[-1]:.1f}%", "#111111"))
+            sd = [float(r["test_accuracy_std"]) for r in rows]
+            ax.fill_between(x, [v-d for v, d in zip(y, sd)], [v+d for v, d in zip(y, sd)],
+                            color=color, alpha=.10, linewidth=0)
+            endpoints.append((y[-1], f"q={q:.0%}: {y[-1]:.1f}%", color))
+        for control_arm, color, label in baselines:
+            rows = groups[(attack, 0., control_arm)]
+            x = [int(r["round"]) for r in rows]
+            y = [float(r["test_accuracy_mean"]) for r in rows]
+            sd = [float(r["test_accuracy_std"]) for r in rows]
+            ax.fill_between(x, [v-d for v, d in zip(y, sd)], [v+d for v, d in zip(y, sd)],
+                            color=color, alpha=.10, linewidth=0)
+            ax.plot(x, y, color=color, lw=2.8, linestyle=":", zorder=5)
+            endpoints.append((y[-1], f"{label}: {y[-1]:.1f}%", color))
         positions = spread_labels([item[0] for item in endpoints])
         for i, (value, label, color) in enumerate(endpoints):
             ax.annotate(label, xy=(100, value), xytext=(1.035, positions[i]),
@@ -99,9 +107,9 @@ def draw_figure(attack, groups, output, rho, expected_seeds, clients):
     axes[1].tick_params(labelleft=True)
     handles = [Line2D([], [], color=c, marker=m, lw=2.6, markersize=6,
                       label=f"q={q:.0%} ({round(q * clients)}/{clients} attackers)")
-               for q, c, m in zip(Q_VALUES, COLORS, MARKERS)]
-    handles.append(Line2D([], [], color="#111111", lw=2.8, linestyle=(0, (5, 3)),
-                          label="Clean FedAvg baseline (q=0%)"))
+               for q, c, m in zip(Q_VALUES[1:], COLORS[1:], MARKERS[1:])]
+    handles.extend(Line2D([], [], color=color, lw=2.8, linestyle=":", label=label)
+                   for _, color, label in baselines)
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, .107),
                ncol=4, frameon=False, fontsize=12, handlelength=3,
                columnspacing=2.1, labelspacing=1.25)
@@ -109,8 +117,7 @@ def draw_figure(attack, groups, output, rho, expected_seeds, clients):
              "Colour identifies the attacker percentage in both panels. "
              "Right-hand labels give round-100 accuracy.", fontsize=11.5, color="#435365")
     fig.text(.058, .028,
-             "Black dashed = actual clean FedAvg learning curve; it overlaps q=0% on the left. "
-             "Raw per-round means; no smoothing. Spread is available in the CSV.",
+             "Dotted lines show both clean baselines from this study. Shading shows ±1 seed standard deviation.",
              fontsize=10.8, color="#435365")
     name = "pauli" if attack == "noise" else attack
     base = output / f"{name}_accuracy_vs_rounds"
@@ -176,7 +183,7 @@ def report_text(runs, protocol, final_rows):
         "One figure per attack, with FedAvg and defence shown side by side.",
         "All attacker percentages are included: q=0%, 5%, 10%, 20%, 30%, 40%, 50%.",
         "Colours/markers identify q; every point is the mean of 5 completed seeds.",
-        "The black dashed reference is the actual clean FedAvg curve at q=0%.",
+        "Dotted lines show clean FedAvg and peer trust at q=0%. Shading shows ±1 seed standard deviation.",
         "Endpoint labels give final accuracy. No smoothing or retraining was applied.", "",
         "METRICS",
         "q: fraction of malicious clients; q=20% means 4 attackers out of 20.",

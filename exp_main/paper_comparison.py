@@ -7,10 +7,13 @@ import math
 import multiprocessing as mp
 import os
 import random
+import subprocess
+import sys
 import time
 from pathlib import Path
 
 import experiment_common as core
+import mnist_baselines
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = core.RESULTS_ROOT
@@ -263,46 +266,62 @@ def outstanding(dataset, tasks, cfg):
     return pending, archived
 
 
+def run_comparison(dataset, cfg):
+    # MNIST clean records come from the paired control trainer, once per arm and seed.
+    tasks = [job for job in jobs() if dataset != "mnist" or job[0] != "clean"]
+    pending, archived = outstanding(dataset, tasks, cfg)
+    print(f"{dataset}: {len(tasks)-archived-len(pending)} local completions; "
+          f"{archived} historical completions excluded from local results; "
+          f"{len(pending)} pending.", flush=True)
+    if not pending:
+        return
+    cores=core.physical_cores()
+    groups=[cores[i:i+4] for i in range(0,88,4)] if dataset=="mnist" else [cores[88:96]]
+    device="cpu" if dataset=="mnist" else "cuda:0"
+    ctx=mp.get_context("spawn")
+    queue=ctx.Queue()
+    # First produce an observed curve for each family and more than one probability.
+    # Keep the number of simultaneously parked large CIFAR checkpoints bounded.
+    for job in pending[:17]:
+        if not (folder(dataset,job)/"rounds.csv").exists():
+            queue.put((job,1))
+    for job in pending:
+        queue.put((job,100))
+    for _ in groups: queue.put(None)
+    print(f"{dataset} {len(pending)}/{len(tasks)} trajectories pending; {len(groups)} workers on {device}",flush=True)
+    procs=[ctx.Process(target=worker,args=(dataset,queue,device,g)) for g in groups]
+    for proc in procs: proc.start()
+    while any(p.is_alive() for p in procs):
+        if any(p.exitcode not in (None,0) for p in procs):
+            for p in procs:
+                if p.is_alive(): p.terminate()
+            raise RuntimeError(f"Worker failed in {dataset}; see failure.json")
+        time.sleep(2)
+    if any(p.exitcode for p in procs) or any(not (folder(dataset,j)/"complete.json").exists() for j in pending):
+        raise RuntimeError("Incomplete sweep")
+
+
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("dataset",choices=["mnist","cifar"])
-    args=parser.parse_args()
-    dataset=args.dataset
-    tasks=list(jobs())
-    OUT.mkdir(parents=True,exist_ok=True)
-    with core.file_lock(OUT/f".{dataset}.lock",blocking=False):
-        cfg = load_config(dataset)
-        pending, archived = outstanding(dataset, tasks, cfg)
-        core.atomic_json(OUT / dataset / "calibration.json",
-                         dict(dataset=dataset, **calibration_record(cfg, "defense")))
-        print(f"{dataset}: {len(tasks)-archived-len(pending)} local completions; "
-              f"{archived} historical completions excluded from local results; "
-              f"{len(pending)} pending.", flush=True)
-        if not pending:
-            return
-        cores=core.physical_cores()
-        groups=[cores[i:i+4] for i in range(0,88,4)] if dataset=="mnist" else [cores[88:96]]
-        device="cpu" if dataset=="mnist" else "cuda:0"
-        ctx=mp.get_context("spawn")
-        queue=ctx.Queue()
-        # First produce an observed curve for each family and more than one probability.
-        # Keep the number of simultaneously parked large CIFAR checkpoints bounded.
-        for job in pending[:17]:
-            if not (folder(dataset,job)/"rounds.csv").exists():
-                queue.put((job,1))
-        for job in pending:
-            queue.put((job,100))
-        for _ in groups: queue.put(None)
-        print(f"{dataset} {len(pending)}/{len(tasks)} trajectories pending; {len(groups)} workers on {device}",flush=True)
-        procs=[ctx.Process(target=worker,args=(dataset,queue,device,g)) for g in groups]
-        for proc in procs: proc.start()
-        while any(p.is_alive() for p in procs):
-            if any(p.exitcode not in (None,0) for p in procs):
-                for p in procs:
-                    if p.is_alive(): p.terminate()
-                raise RuntimeError(f"Worker failed in {dataset}; see failure.json")
-            time.sleep(2)
-        if any(p.exitcode for p in procs) or any(not (folder(dataset,j)/"complete.json").exists() for j in pending):
-            raise RuntimeError("Incomplete sweep")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("dataset", choices=["mnist", "cifar"])
+    parser.add_argument("--baselines-only", action="store_true",
+                        help="Train/resume the ten clean MNIST controls and refresh the graphs")
+    args = parser.parse_args()
+    if args.baselines_only and args.dataset != "mnist":
+        parser.error("--baselines-only is available for MNIST")
+    OUT.mkdir(parents=True, exist_ok=True)
+    with core.file_lock(OUT / f".{args.dataset}.lock", blocking=False):
+        cfg = load_config(args.dataset)
+        core.atomic_json(OUT / args.dataset / "calibration.json",
+                         dict(dataset=args.dataset, **calibration_record(cfg, "defense")))
+        if args.dataset == "mnist":
+            mnist_baselines.ensure(OUT)
+        if not args.baselines_only:
+            run_comparison(args.dataset, cfg)
+        if args.dataset == "mnist":
+            plotter = Path(__file__).with_name("plot_paper_comparison.py")
+            subprocess.run([sys.executable, str(plotter)], check=True)
+
+
 if __name__=="__main__":
     main()
