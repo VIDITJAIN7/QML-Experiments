@@ -164,6 +164,7 @@ from peer_trust_defense import (
     load_candidate, weighted_median, kmedoid_suspects, density_clusters,
 )
 
+RESULTS_ROOT = Path(__file__).resolve().parent / "results"
 VERSION = "peer-trust-mnist-v3-modular"
 UPSTREAM_COMMIT = "30570586cfe2cc0984434da6cb1ec6a9483d86c5"
 Q_VALUES = (0.0, .05, .1, .2, .3, .4, .5)
@@ -1188,7 +1189,7 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--cult-root", type=Path)
     p.add_argument("--data-root", type=Path, default=Path(__file__).resolve().parent.parent / "CULT/data")
-    p.add_argument("--output", type=Path, default=Path(__file__).resolve().parent.parent / "Results_and_Graphs/peer_trust")
+    p.add_argument("--output", type=Path, default=RESULTS_ROOT / "consistency")
     p.add_argument("--cache-root", type=Path)
     p.add_argument("--sweep", choices=["paper", "q", "rho", "grid"], default="paper")
     p.add_argument("--q-values", type=float, nargs="+")

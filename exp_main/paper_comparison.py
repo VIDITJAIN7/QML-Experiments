@@ -13,12 +13,58 @@ from pathlib import Path
 import experiment_common as core
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "Results_and_Graphs/paper_comparison"
+OUT = core.RESULTS_ROOT
+HISTORICAL_RESULTS = ROOT / "Results_and_Graphs/paper_comparison"
+MNIST_STUDY = ROOT / "Results_and_Graphs/Non_persistent_attackers_tuned_def"
 TUNED = ROOT / "Results_and_Graphs/peer_trust_tuned/0eba996ffbfe3237/protocol.json"
 ATTACKS = core.ATTACKS
 QS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5)
 RHOS = core.RHO_VALUES
 SEEDS = range(1, 6)
+
+
+def load_config(dataset):
+    parent = json.loads(TUNED.read_text())
+    parent_identity = core.digest({k: v for k, v in parent.items()
+                                   if k not in ("protocol_hash", "source_commit_reference")})
+    if parent_identity != parent["protocol_hash"]:
+        raise ValueError("The parent calibration identity does not match its settings")
+    if dataset == "cifar":
+        return parent
+    if dataset != "mnist":
+        raise ValueError(f"Unknown dataset: {dataset}")
+    protocol = json.loads((MNIST_STUDY / "protocol.json").read_text())
+    selected = json.loads((MNIST_STUDY / protocol["calibration"]).read_text())
+    identity = core.digest({k: v for k, v in protocol.items() if k != "run_hash"})
+    if (identity != protocol["run_hash"] or protocol["dataset"] != "MNIST"
+            or selected["parent_protocol"] != parent["protocol_hash"]
+            or selected["previous"] != parent["trust_power"]
+            or selected["parameter"] != "trust_power" or selected["selected"] != 0.75
+            or selected["selected"] != protocol["defence"]["trust_power"]
+            or any(parent[k] != v for k, v in protocol["previous_defence"].items())):
+        raise ValueError("The published MNIST defense calibration does not match its parent")
+    return dict(parent, **protocol["defence"], protocol_hash=identity)
+
+
+def calibration_record(cfg, arm):
+    if arm == "fedavg":
+        return {"aggregation": "FedAvg"}
+    if arm != "defense":
+        raise ValueError(f"Unknown aggregation arm: {arm}")
+    return {"aggregation": "PeerTrustDefense", "trust_power": cfg["trust_power"],
+            "calibration_protocol": cfg["protocol_hash"]}
+
+
+def check_record(path, dataset, cfg, arm=None):
+    info = json.loads((path / "run.json").read_text())
+    identity = calibration_record(cfg, info["arm"])
+    if (info["dataset"] != dataset or (arm is not None and info["arm"] != arm)
+            or info.get("aggregation_config") != identity):
+        raise ValueError(f"Incompatible measurement or checkpoint in {path}")
+    complete = path / "complete.json"
+    if complete.is_file() and json.loads(complete.read_text()).get("aggregation_config") != identity:
+        raise ValueError(f"Completion marker calibration differs at {complete}")
+    return info
 
 
 def jobs():
@@ -66,6 +112,9 @@ def run(dataset, job, device, data, cfg, target):
     attack, q, rho, seed, arm = job
     path = folder(dataset, job)
     path.mkdir(parents=True, exist_ok=True)
+    identity = calibration_record(cfg, arm)
+    if any((path / name).exists() for name in ("complete.json", "checkpoint.pt", "run.json")):
+        check_record(path, dataset, cfg, arm)
     if (path/"complete.json").exists():
         return
     task = mnist if dataset == "mnist" else cifar
@@ -111,12 +160,14 @@ def run(dataset, job, device, data, cfg, target):
                 np.arange(len(ids)), scratch, cfg, seed)
     model.to(device)
     core.atomic_json(path/"run.json", dict(dataset=dataset, attack=attack,q=q,rho=rho,seed=seed,arm=arm,
-        persistent_ids=sorted(malicious),training_examples=sum(map(len,parts)),
+        aggregation_config=identity, persistent_ids=sorted(malicious),training_examples=sum(map(len,parts)),
         validation_examples=sum(map(len,reserved)) if arm=="defense" else 0, device=device))
     cp = path/"checkpoint.pt"
     rows = []
     if cp.exists():
         saved = torch.load(cp, map_location="cpu", weights_only=True)
+        if saved.get("aggregation_config") != identity:
+            raise ValueError(f"Checkpoint calibration differs at {cp}")
         base, rows = saved["global"], saved["rows"]
         for c, opt, history in zip(clients,saved["opts"],saved["history"]):
             c.optimizer.load_state_dict(opt)
@@ -161,7 +212,7 @@ def run(dataset, job, device, data, cfg, target):
         if rnd==1 or rnd%5==0 or rnd==target:
             state=np.random.get_state()
             if rnd<100:
-                core.save_tensor_file(cp,dict(global_state_version=1,**{"global":base},rows=rows,
+                core.save_tensor_file(cp,dict(global_state_version=1,aggregation_config=identity,**{"global":base},rows=rows,
                     opts=[core.cpu_tree(c.optimizer.state_dict()) for c in clients],
                     history=[getattr(c,"honest_history",[]) for c in clients],detector=detector.state_dict(),
                     python_rng=random.getstate(),torch_rng=torch.get_rng_state(),
@@ -170,7 +221,7 @@ def run(dataset, job, device, data, cfg, target):
             core.write_csv(path/"rounds.csv",rows)
             if rnd==100:
                 core.save_tensor_file(path/"final_model.pt",base)
-                core.atomic_json(path/"complete.json",dict(rounds=100,accuracy=score))
+                core.atomic_json(path/"complete.json",dict(rounds=100,accuracy=score,aggregation_config=identity))
                 core.sync_directory(path)
                 cp.unlink(missing_ok=True)
 
@@ -182,7 +233,7 @@ def worker(dataset, queue, device, cores):
     # Honor optimizer references when released clients move their models to/from CUDA.
     core.torch.__future__.set_swap_module_params_on_conversion(True)
     data=load_dataset(dataset)
-    cfg=json.loads(TUNED.read_text())
+    cfg=load_config(dataset)
     for job,target in iter(queue.get,None):
         p=folder(dataset,job)
         with core.file_lock(p/".lock"):
@@ -194,6 +245,24 @@ def worker(dataset, queue, device, cores):
                 raise
 
 
+def outstanding(dataset, tasks, cfg):
+    """Moving the output directory does not resubmit already archived jobs."""
+    pending = []
+    archived = 0
+    for job in tasks:
+        path = folder(dataset, job)
+        if (path / "complete.json").is_file():
+            check_record(path, dataset, cfg, job[-1])
+        elif (path / "checkpoint.pt").is_file():
+            check_record(path, dataset, cfg, job[-1])
+            pending.append(job)
+        elif (HISTORICAL_RESULTS / path.relative_to(OUT) / "complete.json").is_file():
+            archived += 1
+        else:
+            pending.append(job)
+    return pending, archived
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("dataset",choices=["mnist","cifar"])
@@ -202,12 +271,20 @@ def main():
     tasks=list(jobs())
     OUT.mkdir(parents=True,exist_ok=True)
     with core.file_lock(OUT/f".{dataset}.lock",blocking=False):
+        cfg = load_config(dataset)
+        pending, archived = outstanding(dataset, tasks, cfg)
+        core.atomic_json(OUT / dataset / "calibration.json",
+                         dict(dataset=dataset, **calibration_record(cfg, "defense")))
+        print(f"{dataset}: {len(tasks)-archived-len(pending)} local completions; "
+              f"{archived} historical completions excluded from local results; "
+              f"{len(pending)} pending.", flush=True)
+        if not pending:
+            return
         cores=core.physical_cores()
         groups=[cores[i:i+4] for i in range(0,88,4)] if dataset=="mnist" else [cores[88:96]]
         device="cpu" if dataset=="mnist" else "cuda:0"
         ctx=mp.get_context("spawn")
         queue=ctx.Queue()
-        pending=[job for job in tasks if not (folder(dataset,job)/"complete.json").exists()]
         # First produce an observed curve for each family and more than one probability.
         # Keep the number of simultaneously parked large CIFAR checkpoints bounded.
         for job in pending[:17]:
@@ -225,7 +302,7 @@ def main():
                     if p.is_alive(): p.terminate()
                 raise RuntimeError(f"Worker failed in {dataset}; see failure.json")
             time.sleep(2)
-        if any(p.exitcode for p in procs) or any(not (folder(dataset,j)/"complete.json").exists() for j in tasks):
+        if any(p.exitcode for p in procs) or any(not (folder(dataset,j)/"complete.json").exists() for j in pending):
             raise RuntimeError("Incomplete sweep")
 if __name__=="__main__":
     main()

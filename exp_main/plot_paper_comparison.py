@@ -1,7 +1,6 @@
 """Refresh four local reports from this sweep's atomically published round measurements."""
 import argparse
 import csv
-import json
 import os
 import time
 from collections import defaultdict
@@ -15,14 +14,14 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.lines import Line2D
 import numpy as np
-from paper_comparison import ATTACKS, OUT, QS, RHOS, jobs
+from paper_comparison import ATTACKS, OUT, QS, RHOS, check_record, jobs, load_config
 from experiment_common import atomic_json, write_csv
 
 LABELS = dict(grover="Grover", noise="Pauli rotation", bitflip="Bit-flip", signflip="Sign-flip")
 DATASETS = {"mnist":"MNIST","cifar":"CIFAR-10"}
 
 
-def figure(records, attack, axis, finished, stamp):
+def figure(records, attack, axis, finished, stamp, configs):
     probabilities = RHOS if axis=="rho" else QS
     fig, axes=plt.subplots(2,2,figsize=(14,9),sharex=True,sharey=True)
     fig.subplots_adjust(left=.075,right=.98,bottom=.19,top=.84,wspace=.1,hspace=.28)
@@ -50,6 +49,8 @@ def figure(records, attack, axis, finished, stamp):
             if not present:
                 ax.text(.49,.48,"Awaiting attack measurements" if clean else "Awaiting first measurement",
                         ha="center",transform=ax.transAxes,color="#65727e")
+            if arm == "defense":
+                method += f" ({configs[dataset]['trust_power']:g})"
             ax.set_title(f"{display}  ·  {method}",loc="left",fontsize=13,weight="bold")
             ax.set(xlim=(0,101),ylim=(0,100),xticks=[1,20,40,60,80,100])
             ax.grid(axis="y",alpha=.22); ax.spines[["top","right"]].set_visible(False)
@@ -67,12 +68,14 @@ def render():
     target.mkdir(exist_ok=True,parents=True)
     records=defaultdict(lambda:defaultdict(list))
     rows=[]; totals={}
+    configs = {dataset: load_config(dataset) for dataset in DATASETS}
     expected=len(list(jobs()))
     for dataset in DATASETS:
         complete=0; started=0; saved=0
         for f in (OUT/dataset).glob("*/*/rounds.csv"):
-            spec=json.loads(f.with_name("run.json").read_text())
-            series=list(csv.DictReader(f.open()))
+            spec = check_record(f.parent, dataset, configs[dataset])
+            with f.open() as stream:
+                series = list(csv.DictReader(stream))
             if not series:continue
             started+=1; saved+=len(series); complete+=int(f.with_name("complete.json").is_file())
             key=(dataset,spec["attack"],spec["q"],spec["rho"],spec["arm"])
@@ -90,7 +93,7 @@ def render():
         pdf=target/f"{attack}.pdf"
         with PdfPages(pdf.with_suffix(".tmp")) as pages:
             for axis in ("rho","q"):
-                fig=figure(records,attack,axis,finished,stamp)
+                fig=figure(records,attack,axis,finished,stamp,configs)
                 pages.savefig(fig)
                 outfile=target/f"{attack}_{axis}.png"
                 fig.savefig(outfile.with_suffix(".tmp"),format="png",dpi=135)

@@ -19,6 +19,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
+from experiment_common import RESULTS_ROOT
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS = ROOT / "Results_and_Graphs/peer_trust/16f6608b359ff49c"
 ATTACKS = {"grover": "Grover", "noise": "Pauli rotation",
@@ -215,7 +217,8 @@ def main(argv=None):
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     source = args.results.resolve()
-    output = (args.output or source / "round_accuracy_graphs").resolve()
+    output = (args.output or RESULTS_ROOT / "consistency"
+              / source.name / "round_accuracy_graphs").resolve()
     output.mkdir(parents=True, exist_ok=True)
     protocol = json.loads((source / "protocol.json").read_text())
     if protocol["rounds"] != 100:
