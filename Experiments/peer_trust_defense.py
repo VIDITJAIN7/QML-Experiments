@@ -71,7 +71,11 @@ def weighted_median(values, weights):
     if len(weights) >= 3:
         # Capping at the sum of all OTHER weights prevents one identity dominating.
         for _ in range(8):
-            weights = np.minimum(weights, .95 * (weights.sum() - weights))
+            total = weights.sum()
+            largest = weights.max()
+            if largest <= .95 * (total - largest):
+                break
+            weights = np.minimum(weights, .95 * (total - weights))
     weights /= weights.sum()
     order = np.argsort(values, kind="stable")
     return float(values[order[np.searchsorted(np.cumsum(weights[order]), .5)]])
@@ -135,10 +139,12 @@ class ClientValidator:
                  coalition=(), adversarial=False):
         _ensure_backend()
         self.cid, self._x, self._y = cid, x, y
-        self._indices = np.asarray(private_indices)
+        indices = np.asarray(private_indices)
+        labels = y[torch.as_tensor(indices, device=y.device)].cpu().numpy()
+        self._by_class = [indices[labels == c] for c in range(10)]
         self._model, self._cfg, self._seed = scratch_model, cfg, seed
         self._coalition, self._adversarial = set(coalition), adversarial
-        self._round, self._base_logits = None, None
+        self._round = None
         self.image_evaluations = 0
 
     def evaluate(self, base, state, round_id, tag, owner, members):
@@ -146,8 +152,7 @@ class ClientValidator:
             self._round = round_id
             rng = np.random.RandomState(seed_for(self._seed, round_id, self.cid, 201))
             # Stratified cap; preserve representation of locally available classes.
-            labels = self._y[torch.as_tensor(self._indices, device=self._y.device)].cpu().numpy()
-            buckets = [rng.permutation(self._indices[labels == c]).tolist() for c in range(10)]
+            buckets = [rng.permutation(indices).tolist() for indices in self._by_class]
             take = []
             while len(take) < self._cfg["validation_samples"] and any(buckets):
                 for bucket in buckets:
@@ -156,29 +161,30 @@ class ClientValidator:
             ids = torch.as_tensor(take, dtype=torch.long, device=self._x.device)
             self._vx, self._vy = self._x[ids], self._y[ids].cpu()
             load_candidate(self._model, base)
-            self._base_logits = logits_for(self._model, self._vx, self._cfg["eval_batch_size"])
+            base_logits = logits_for(self._model, self._vx, self._cfg["eval_batch_size"])
+            self._base_losses = F.cross_entropy(base_logits, self._vy, reduction="none")
+            self._base_correct = base_logits.argmax(1) == self._vy
+            self._counts = torch.bincount(self._vy, minlength=10)
             self.image_evaluations += len(take)
         self._model.load_state_dict(state)
         logits = logits_for(self._model, self._vx, self._cfg["eval_batch_size"])
         self.image_evaluations += len(self._vy)
         labels = self._vy
-        base_losses = F.cross_entropy(self._base_logits, labels, reduction="none")
         losses = F.cross_entropy(logits, labels, reduction="none")
-        pred, base_pred = logits.argmax(1), self._base_logits.argmax(1)
-        counts, changes, acc_changes = [], [], []
-        for c in range(10):
-            mask = labels == c
-            count = int(mask.sum())
-            counts.append(count)
-            changes.append(float((losses[mask] - base_losses[mask]).mean()) if count else 0.)
-            acc_changes.append(float(((pred[mask] == c).float() -
-                                      (base_pred[mask] == c).float()).mean()) if count else 0.)
+        correct = logits.argmax(1) == labels
+        base_correct = self._base_correct
+        counts = self._counts.tolist()
+        denominator = self._counts.clamp_min(1)
+        changes = (torch.bincount(labels, weights=losses - self._base_losses,
+                                  minlength=10) / denominator).tolist()
+        acc_changes = (torch.bincount(labels, weights=correct.float() - base_correct.float(),
+                                      minlength=10) / denominator).tolist()
         report = dict(reviewer=self.cid, owner=owner, round=round_id, tag=tag,
                       class_counts=counts, class_loss_delta=changes,
                       class_accuracy_delta=acc_changes, samples=len(labels),
-                      base_accuracy=float((base_pred == labels).float().mean()),
-                      harmful_flip_rate=float(((base_pred == labels) & (pred != labels)).float().mean()),
-                      beneficial_flip_rate=float(((base_pred != labels) & (pred == labels)).float().mean()))
+                      base_accuracy=float(base_correct.float().mean()),
+                      harmful_flip_rate=float((base_correct & ~correct).float().mean()),
+                      beneficial_flip_rate=float((~base_correct & correct).float().mean()))
         # Optional stronger threat ablation. Coalition information lives ONLY in
         # the adversarial client simulator, never in the defence.
         if self._adversarial and self._cfg["report_policy"] == "collude":

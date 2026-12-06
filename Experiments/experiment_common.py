@@ -69,7 +69,8 @@ PROPOSED HYBRID (adaptation; not an exact reproduction of either source paper):
    their votes can approve low-trust models. Peer-verified harmful reviewers are
    blocked for the current round. Cluster size is never proof of cleanliness.
 7. Immediately harmful or sufficiently low-trust updates receive zero weight.
-   Others receive trust^2 times a bounded geometry factor; norm clipping limits
+   Others receive trust raised to --trust-power (default 2) times a bounded
+   geometry factor. Norm clipping limits
    oversized updates. Zero accepted weight retains the previous global model.
    Low-trust clients are rechecked and can regain trust after favorable evidence.
 
@@ -109,6 +110,8 @@ backprop preserves the original circuits; float32 classical layers, original
 quantum precision. No DataLoader subprocesses or nested worker pools. Cached
 MNIST is memory-mapped/shared on CPU and resident on CUDA (~274 MiB).
 --jobs/--threads/--cuda-workers tune scheduling. --fast-math opts into TF32.
+--cuda-threads sets the host cores for each GPU worker independently.
+--clean-backend analytic batches the exact clean RX/CNOT readout.
 Peer checks are batched, global predictions cached once per reviewer-round.
 Actual CPU/GPU throughput is hardware-dependent and must be benchmarked.
 
@@ -138,9 +141,11 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+from copy import deepcopy
 import csv
 import hashlib
 import importlib
+from itertools import chain
 import json
 import math
 import multiprocessing as mp
@@ -190,6 +195,24 @@ def atomic_json(path, value):
     os.replace(tmp, path)
 
 
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def save_tensor_file(path, value):
+    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    with tmp.open("wb") as f:
+        torch.save(value, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+    sync_directory(path.parent)
+
+
 def write_csv(path, rows):
     path = Path(path)
     if not rows:
@@ -203,6 +226,8 @@ def write_csv(path, rows):
         for row in rows:
             writer.writerow({k: json.dumps(v) if isinstance(v, (list, dict)) else v
                              for k, v in row.items()})
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, path)
 
 
@@ -353,12 +378,22 @@ class TensorBatches:
         return len(self.ids) // self.batch_size
 
     def __iter__(self):
+        if not len(self):
+            return
         generator = torch.Generator(device="cpu").manual_seed(self.seed)
         order = torch.randperm(len(self.ids), generator=generator).to(self.ids.device)
-        ids = self.ids[order]
-        for start in range(0, len(ids) - self.batch_size + 1, self.batch_size):
-            take = ids[start:start + self.batch_size]
-            yield self.x[take], self.y[take]
+        ids = self.ids[order[:len(self) * self.batch_size]]
+        images = self.x.index_select(0, ids)
+        labels = self.y.index_select(0, ids)
+        yield from zip(images.split(self.batch_size), labels.split(self.batch_size))
+
+
+def make_model(cfg):
+    model = mnist.QNet()
+    if cfg.get("clean_backend", "pennylane") == "analytic":
+        from clean_readout import CleanReadout
+        model.q_layer = CleanReadout(model.q_layer)
+    return model
 
 
 def state_cpu(model):
@@ -387,15 +422,16 @@ def move_optimizer(optimizer, device):
 
 def train_client(client, base, round_id, cfg, seed, malicious):
     """Source-faithful training adapter; detector never calls this function."""
-    client.model.load_state_dict(base)
-    client.original_state = {k: v.clone() for k, v in base.items()}
+    model = client.training_model
+    model.load_state_dict(base)
+    client.original_state = base
     seed_all(seed_for(seed, round_id, client.cid, 1))
-    clean = client.model.q_layer
+    clean = model.q_layer
     active = False
     trojan = None
     if malicious:
         client.round_index = round_id
-        factory = getattr(client.model, f"q_layer_{client.attack_type}")
+        factory = getattr(model, f"q_layer_{client.attack_type}")
         params = client.trigger_params
         trojan = factory(params) if client.attack_type in ("grover", "noise") else factory(*params)
         if cfg["attack_weight_mode"] == "shared":
@@ -404,27 +440,31 @@ def train_client(client, base, round_id, cfg, seed, malicious):
             # registered attribute; keep both references on the same Parameter.
             trojan.qnode_weights["weights"] = clean.weights
         active = round_id > client.burn_in_rounds and random.random() <= client.poison_frac
-    client.model.to(client.device).train()
-    move_optimizer(client.optimizer, client.device)
+    model.train()
     if trojan is not None:
         trojan.to(client.device)
     try:
-        client.model.q_layer = trojan if active else clean
+        model.q_layer = trojan if active else clean
+        losses = []
         for epoch in range(cfg["local_epochs"]):
             client.dataLoader.seed = seed_for(seed, round_id, client.cid, 100 + epoch)
             for x, y in client.dataLoader:
                 client.optimizer.zero_grad(set_to_none=True)
-                loss = F.cross_entropy(client.model(x), y)
+                loss = F.cross_entropy(model(x), y)
                 if active:
                     loss = loss * client.loss_scale_factor
-                if not torch.isfinite(loss):
-                    raise FloatingPointError(f"Nonfinite local loss: client {client.cid}")
+                losses.append(loss.detach())
                 loss.backward()
                 client.optimizer.step()
+        if not torch.isfinite(torch.stack(losses)).all():
+            raise FloatingPointError(f"Nonfinite local loss: client {client.cid}")
     finally:
-        client.model.q_layer = clean
-        client.model.cpu()
-    raw = {k: client.model.state_dict()[k].detach() - base[k] for k in base}
+        model.q_layer = clean
+    if model is not client.model:
+        # CULT exports on CPU. Keep its model/history there and the training
+        # parameters and their optimizer together on the GPU throughout.
+        client.model.load_state_dict(model.state_dict())
+    raw = {k: v.detach().cpu() - base[k] for k, v in client.model.state_dict().items()}
     if malicious:
         # Crucial: exactly one independent S2 draw/export. Same delta is evaluated,
         # logged and aggregated; no getDelta() calls inside the detector.
@@ -478,14 +518,16 @@ def checkpoint(path, round_id, global_state, clients, detector, metrics, details
                "attack_history": [getattr(c, "honest_history", []) for c in clients],
                "detector": detector.state_dict(), "metrics": metrics, "details": details,
                "peer_reports": peer_reports}
-    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
-    torch.save(payload, tmp)
-    os.replace(tmp, path)
+    save_tensor_file(path, payload)
+
+
+def run_folder(root, attack, q, rho, seed, arm):
+    return Path(root) / attack / f"q{q:g}_rho{rho:g}_s{seed}_{arm}"
 
 
 def run_arm(attack, q, rho, seed, arm, cfg, data, device):
-    run_id = f"q{q:g}_rho{rho:g}_s{seed}_{arm}"
-    folder = Path(cfg["output"]) / attack / run_id
+    folder = run_folder(cfg["output"], attack, q, rho, seed, arm)
+    run_id = folder.name
     folder.mkdir(parents=True, exist_ok=True)
     complete = folder / "complete.json"
     with file_lock(folder / ".run.lock", blocking=False):
@@ -505,18 +547,19 @@ def run_arm(attack, q, rho, seed, arm, cfg, data, device):
         rng = np.random.RandomState(seed_for(seed, stream=2))
         n_mal = round(q * cfg["clients"])
         malicious = set(rng.permutation(cfg["clients"])[:n_mal].tolist())
-        model = mnist.QNet().to(device)
+        model = make_model(cfg).to(device)
         global_state = state_cpu(model)
         initial_hash = hashlib.sha256(b"".join(v.numpy().tobytes() for v in global_state.values())).hexdigest()
         clients = []
         for cid, part in enumerate(parts):
-            local = mnist.QNet()
+            local = make_model(cfg).to(device)
             local.load_state_dict(global_state)
             loader = TensorBatches(x, y, part, cfg["batch_size"])
             optimizer = torch.optim.AdamW(local.parameters(), lr=cfg["lr"],
                                            weight_decay=cfg["weight_decay"])
             if cid in malicious:
-                client = Trojan(cid, local, loader, optimizer, F.cross_entropy, device,
+                export_model = deepcopy(local).cpu() if torch.device(device).type == "cuda" else local
+                client = Trojan(cid, export_model, loader, optimizer, F.cross_entropy, device,
                                 inner_epochs=cfg["local_epochs"], attack_type=attack,
                                 trigger_params=TRIGGERS[attack], poison_frac=rho,
                                 num_attackers=n_mal)
@@ -525,8 +568,9 @@ def run_arm(attack, q, rho, seed, arm, cfg, data, device):
                 Client = importlib.import_module("clients").Client
                 client = Client(cid, local, loader, optimizer, F.cross_entropy, device,
                                 inner_epochs=cfg["local_epochs"])
+            client.training_model = local
             clients.append(client)
-        scratch = mnist.QNet().to(device)
+        scratch = make_model(cfg).to(device)
         validators = {cid: ClientValidator(cid, x, y, indices, scratch, cfg, seed,
                                           coalition=malicious, adversarial=cid in malicious)
                       for cid, indices in enumerate(local_validation)}
@@ -546,6 +590,7 @@ def run_arm(attack, q, rho, seed, arm, cfg, data, device):
             peer_reports = saved["peer_reports"]
             for client, opt, history in zip(clients, saved["optimizers"], saved["attack_history"]):
                 client.optimizer.load_state_dict(opt)
+                move_optimizer(client.optimizer, client.device)
                 if client.cid in malicious:
                     client.honest_history = history
         atomic_json(folder / "run.json", {
@@ -614,11 +659,14 @@ def run_arm(attack, q, rho, seed, arm, cfg, data, device):
             if round_id % cfg["checkpoint_every"] == 0 or round_id == cfg["rounds"]:
                 checkpoint(cp, round_id, global_state, clients, detector, metrics, details, peer_reports)
                 write_csv(folder / "rounds.csv", metrics)
-                write_csv(folder / "clients.csv", details)
-                write_csv(folder / "peer_reports.csv", peer_reports)
             if round_id % 10 == 0 or round_id == cfg["rounds"]:
                 print(f"[{device} {attack} {run_id}] round {round_id}/{cfg['rounds']} "
                       f"accuracy={row.get('test_accuracy', 'not evaluated')} flags={row['n_flagged']}", flush=True)
+        # A restart can land just after saving the last round. Publish the CSVs
+        # from the checkpoint in that case as well, before marking completion.
+        write_csv(folder / "rounds.csv", metrics)
+        write_csv(folder / "clients.csv", details)
+        write_csv(folder / "peer_reports.csv", peer_reports)
         cumulative = {}
         for prefix in ("identity", "active"):
             counts = {k: sum(row[f"{prefix}_{k}"] for row in metrics) for k in ("tp", "fp", "fn", "tn")}
@@ -639,8 +687,9 @@ def run_arm(attack, q, rho, seed, arm, cfg, data, device):
                   "communication_bytes_extra": sum(r["communication_bytes_extra"] for r in metrics),
                   "mean_trust": last["mean_trust"], "mean_credibility": last["mean_credibility"],
                   "benign_trust": last["benign_trust"], "malicious_trust": last["malicious_trust"]}
-        torch.save(global_state, folder / "final_model.pt")
+        save_tensor_file(folder / "final_model.pt", global_state)
         atomic_json(complete, result)  # LAST: successful, fully evaluated trajectory only.
+        sync_directory(folder)
         cp.unlink(missing_ok=True)
         return result
 
@@ -946,7 +995,7 @@ def summarize(cfg, jobs):
     records, rounds = [], []
     for attack, q, rho, seed in jobs:
         for arm in cfg["arms"]:
-            folder = Path(cfg["output"]) / attack / f"q{q:g}_rho{rho:g}_s{seed}_{arm}"
+            folder = run_folder(cfg["output"], attack, q, rho, seed, arm)
             marker = folder / "complete.json"
             if marker.exists():
                 result = json.loads(marker.read_text())
@@ -1039,7 +1088,11 @@ def summarize(cfg, jobs):
                      for row in rows if row["arm"] == "defense"]
     write_csv(root / "detector_summary.csv", detector_rows)
     figures = render_figures(cfg, rows, curves)
-    write_summary_report(cfg, rows, paired, len(records), len(jobs) * len(cfg["arms"]), figures)
+    expected = len(jobs) * len(cfg["arms"])
+    write_summary_report(cfg, rows, paired, len(records), expected, figures)
+    if cfg.get("round_accuracy_plots") and len(records) == expected:
+        from plot_consistency_rounds import main as plot_rounds
+        plot_rounds(["--results", cfg["output"]])
     return len(records)
 
 
@@ -1059,17 +1112,51 @@ def physical_cores():
     return result
 
 
-def worker(task_queue, result_queue, cfg, device, cores):
+def worker_cores(cores, n_cpu, n_cuda, cpu_threads, cuda_threads):
+    if n_cpu * cpu_threads + n_cuda * cuda_threads > len(cores):
+        raise ValueError("The requested workers need more physical cores than are available.")
+    gpu_order = cores
+    gpus = list(Path("/proc/driver/nvidia/gpus").glob("*")) if n_cuda else []
+    if len(gpus) == 1:
+        try:
+            locality = Path("/sys/bus/pci/devices") / gpus[0].name / "local_cpus"
+            mask = int(locality.read_text().replace(",", ""), 16)
+            gpu_order = sorted(cores, key=lambda cpu: not mask & (1 << cpu))
+        except (OSError, ValueError):
+            pass
+    gpu_cores = gpu_order[:n_cuda * cuda_threads]
+    cpu_cores = [c for c in cores if c not in gpu_cores]
+    return ([gpu_cores[i * cuda_threads:(i + 1) * cuda_threads] for i in range(n_cuda)] +
+            [cpu_cores[i * cpu_threads:(i + 1) * cpu_threads] for i in range(n_cpu)])
+
+
+def resume_assignments(jobs, cfg, devices):
+    """Finish an interrupted pair on its original device if that device is available."""
+    preferred = [[] for _ in devices]
+    shared = []
+    for job in jobs:
+        folders = [run_folder(cfg["output"], *job, arm) for arm in cfg["arms"]]
+        started = next((p / "run.json" for p in folders if (p / "run.json").exists()), None)
+        if started and not all((p / "complete.json").exists() for p in folders):
+            device = json.loads(started.read_text())["device"]
+            slots = [i for i, dev in enumerate(devices) if dev == device]
+            if slots:
+                preferred[min(slots, key=lambda i: len(preferred[i]))].append(job)
+                continue
+        shared.append(job)
+    return shared, preferred
+
+
+def worker(task_queue, result_queue, cfg, device, cores, resume_jobs):
     try:
-        runtime(cfg["cult_root"], cfg["threads"], cfg["fast_math"], cores)
+        if device == "cpu":
+            os.environ["CUDA_VISIBLE_DEVICES"] = ""
+        runtime(cfg["cult_root"], len(cores), cfg["fast_math"], cores)
         data = load_data(cfg["cache"], device)
     except Exception:
         result_queue.put(("fatal", None, traceback.format_exc()))
         return
-    while True:
-        job = task_queue.get()
-        if job is None:
-            return
+    for job in chain(resume_jobs, iter(task_queue.get, None)):
         try:
             # Keep matched arms on the same worker/device; they remain independent.
             for arm in cfg["arms"]:
@@ -1109,7 +1196,8 @@ def parse_args(argv=None):
     p.add_argument("--fixed-q", type=float, default=.2)
     p.add_argument("--fixed-rho", type=float, default=.9)
     p.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
-    p.add_argument("--arms", choices=["both", "defense", "fedavg"], default="both")
+    p.add_argument("--arms", choices=["both", "defense-first", "defense", "fedavg"], default="both",
+                   help="Run one arm or both paired arms. defense-first starts each pair with the defense.")
     p.add_argument("--all-attacks", action="store_true")
     p.add_argument("--rounds", "--epochs", type=int, default=100)
     p.add_argument("--local-epochs", type=int, default=1)
@@ -1146,14 +1234,19 @@ def parse_args(argv=None):
     p.add_argument("--clip-multiplier", type=float, default=1.5)
     p.add_argument("--report-policy", choices=["honest", "collude"], default="honest")
     p.add_argument("--attack-weight-mode", choices=["source", "shared"], default="source")
+    p.add_argument("--clean-backend", choices=["pennylane", "analytic"], default="pennylane",
+                   help="Evaluate the clean RX/CNOT circuit with PennyLane or batched phase differences.")
     p.add_argument("--device", choices=["auto", "cpu", "cuda", "hybrid"], default="auto")
     p.add_argument("--jobs", type=int, default=0, help="0: up to 24 workers, limited by physical cores.")
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--cuda-workers", type=int, default=1)
+    p.add_argument("--cuda-threads", type=int, help="Host cores per CUDA worker (default: --threads).")
     p.add_argument("--checkpoint-every", type=int, default=5)
     p.add_argument("--fast-math", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--summary-only", action="store_true")
+    p.add_argument("--round-accuracy-plots", action="store_true",
+                   help="Generate the four round-by-round clean-baseline figures for the full paper sweep.")
     return p.parse_args(argv)
 
 
@@ -1169,7 +1262,8 @@ def main(attack="grover", argv=None):
     if any(not math.isfinite(v) for v in vars(args).values() if isinstance(v, float)):
         raise ValueError("Numerical options must be finite.")
     args.committee_size = min(args.committee_size, args.clients)
-    if (args.jobs < 0 or len(args.seeds) != len(set(args.seeds)) or args.alpha <= 0
+    if (args.jobs < 0 or (args.cuda_threads is not None and args.cuda_threads < 1)
+            or len(args.seeds) != len(set(args.seeds)) or args.alpha <= 0
             or args.lr <= 0 or args.weight_decay < 0 or args.clients < 4
             or not 0 < args.local_val_fraction < .5 or args.reviewers_per_model < 3
             or args.committee_size <= args.reviewers_per_model or args.bootstrap_rounds < 0
@@ -1185,7 +1279,17 @@ def main(attack="grover", argv=None):
     attacks = ATTACKS if args.all_attacks else (attack,)
     jobs = [(a, q, rho, seed) for a in attacks for q, rho in settings for seed in args.seeds]
     summary_jobs = [(a, q, rho, seed) for a in ATTACKS for q, rho in settings for seed in args.seeds]
-    arms = ["fedavg", "defense"] if args.arms == "both" else [args.arms]
+    if args.arms == "both":
+        arms = ["fedavg", "defense"]
+    elif args.arms == "defense-first":
+        arms = ["defense", "fedavg"]
+    else:
+        arms = [args.arms]
+    if args.round_accuracy_plots and (
+            attacks != ATTACKS or len(arms) != 2 or len(args.seeds) != 5
+            or args.rounds != 100 or args.eval_every != 1 or args.report_policy != "honest"
+            or set(settings) != ({(q, .9) for q in Q_VALUES} | {(.2, rho) for rho in RHO_VALUES})):
+        raise ValueError("Round accuracy figures require the full 100-round, five-seed paper comparison.")
     print(f"{len(attacks)} attack family/families; {len(settings)} settings; "
           f"{len(args.seeds)} seeds; {len(jobs) * len(arms)} training trajectories.")
     if args.dry_run:
@@ -1208,9 +1312,13 @@ def main(attack="grover", argv=None):
     cfg["cult_root"] = str(cult)
     scientific = {k: cfg[k] for k in ('rounds', 'local_epochs', 'clients', 'alpha', 'lr', 'weight_decay', 'batch_size', 'eval_batch_size', 'eval_every', 'local_val_fraction', 'validation_samples', 'min_class_samples', 'split_seed', 'committee_size', 'reviewers_per_model', 'bootstrap_rounds', 'initial_trust', 'trust_rise', 'trust_fall', 'trust_stop', 'trust_review', 'trust_high', 'trust_power', 'harm_reject', 'loss_scale', 'class_loss_scale', 'accuracy_scale', 'audit_fraction', 'dbscan_eps', 'dbscan_min_samples', 'dbscan_eps_factor', 'cluster_margin', 'clip_multiplier', 'report_policy', 'attack_weight_mode', 'fast_math')}
     scientific.update(version=VERSION, source_hashes=source_hashes,
+                      clean_backend=args.clean_backend,
                       driver_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                       defense_sha256=hashlib.sha256(Path(defence_module.__file__).read_bytes()).hexdigest(),
                       torch=torch.__version__, pennylane=pennylane.__version__, torchvision=torchvision.__version__, sklearn=sklearn.__version__)
+    if args.clean_backend == "analytic":
+        scientific["clean_readout_sha256"] = hashlib.sha256(
+            Path(__file__).with_name("clean_readout.py").read_bytes()).hexdigest()
     cfg["protocol_hash"] = digest(scientific)
     cfg["output"] = str(args.output.resolve() / cfg["protocol_hash"][:16])
     Path(cfg["output"]).mkdir(parents=True, exist_ok=True)
@@ -1228,17 +1336,24 @@ def main(attack="grover", argv=None):
         if mode in ("cuda", "hybrid") and not cuda:
             raise RuntimeError("CUDA requested but unavailable. Install CUDA-enabled PyTorch or use --device cpu.")
         cores = physical_cores()
-        capacity = max(1, len(cores) // args.threads)
-        nworkers = args.jobs or (args.cuda_workers if mode == "cuda" else min(24, capacity))
-        nworkers = min(nworkers, len(jobs))
-        if nworkers > capacity:
-            raise ValueError("jobs * threads exceeds available physical cores; reduce --jobs or --threads.")
-        n_cuda = 0 if mode == "cpu" else (nworkers if mode == "cuda" else min(args.cuda_workers, nworkers))
+        cuda_threads = args.cuda_threads or args.threads
+        max_cuda = min(args.cuda_workers, len(jobs)) if mode != "cpu" else 0
+        if mode == "cuda":
+            default_jobs = max_cuda
+        else:
+            default_jobs = min(24, max_cuda + (len(cores) - max_cuda * cuda_threads) // args.threads)
+        nworkers = min(args.jobs or max(1, default_jobs), len(jobs))
+        n_cuda = nworkers if mode == "cuda" else min(max_cuda, nworkers)
         devices = ["cuda:0"] * n_cuda + ["cpu"] * (nworkers - n_cuda)
+        affinities = worker_cores(cores, nworkers - n_cuda, n_cuda, args.threads, cuda_threads)
         cfg["cache"] = str(prepare_data(args.data_root.resolve(),
                                        (args.cache_root or args.data_root / ".consistency_cache").resolve()))
+        # Mix settings across the queue so device assignment and early results
+        # span the sweep. Training randomness is derived independently per job.
+        random.Random(0).shuffle(jobs)
         hardware = {"python": sys.version, "cpu_workers": nworkers - n_cuda,
                     "cuda_workers": n_cuda, "threads_per_worker": args.threads,
+                    "cuda_host_threads": cuda_threads, "worker_affinities": affinities,
                     "physical_cores_available": len(cores), "cuda_build": torch.version.cuda,
                     "gpu": torch.cuda.get_device_name(0) if cuda else None,
                     "mode": mode, "planned_jobs": jobs, "arms": arms}
@@ -1246,12 +1361,13 @@ def main(attack="grover", argv=None):
         print(f"Starting {nworkers - n_cuda} CPU + {n_cuda} CUDA workers; output {cfg['output']}", flush=True)
         ctx = mp.get_context("spawn")
         tasks, results = ctx.Queue(), ctx.Queue()
-        for job in jobs:
+        shared, preferred = resume_assignments(jobs, cfg, devices)
+        for job in shared:
             tasks.put(job)
         for _ in devices:
             tasks.put(None)
-        workers = [ctx.Process(target=worker, args=(tasks, results, cfg, dev,
-                   cores[i * args.threads:(i + 1) * args.threads])) for i, dev in enumerate(devices)]
+        workers = [ctx.Process(target=worker, args=(tasks, results, cfg, dev, group, resume_jobs))
+                   for dev, group, resume_jobs in zip(devices, affinities, preferred)]
         for process in workers:
             process.start()
         completed, failed = 0, []

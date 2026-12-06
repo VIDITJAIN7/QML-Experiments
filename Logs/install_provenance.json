@@ -1,0 +1,18 @@
+{
+  "installed_at_utc": "2026-11-13T16:37:34.908779+00:00",
+  "repository": "https://github.com/VIDITJAIN7/QML-Experiments",
+  "commit": "bde61f56d4138a058d229648a60836bbcf281c7c",
+  "checkout": "Exact shallow checkout reconstructed through the authorized GitHub connector; all 45 file blob hashes and all trees verified.",
+  "upstream_commit": "30570586cfe2cc0984434da6cb1ec6a9483d86c5",
+  "experiment_sources": {
+    "peer_trust_defense.py": "ba5d130635013f661479fb66f403eea1ec60e4cefdba468bda5436683fdfa061",
+    "experiment_common.py": "eefffceeadfcf8106b24517ff72943573f8feae5df7404fe32c9178dfa7413d3",
+    "run_consistency_grover.py": "72e6396566510bf20edf9b073b1955c7d21b85679c7121516aea30ebffefeccf",
+    "run_consistency_pauli.py": "be6f95460af04848a8e8c1c7b4b536edef7555b254d5dedf40ddf2c11e450bd3",
+    "run_consistency_bitflip.py": "7ca536276720eef6f71341a003b4599f658cc3cc691f7d61449eae7ad19a363f",
+    "run_consistency_signflip.py": "0024ccfec95efd5dede42b50c00670374db64085c9f386494fa77ff1ac053ef8"
+  },
+  "archive_verification": "The ChatGPT Library link could not be accessed. Experiment files are from the repository commit above; ZIP equivalence is unverified.",
+  "gpu": "NVIDIA driver unavailable; CPU execution selected.",
+  "data_root": "/home/icl1/Desktop/Projects_Vidit/QML Project/data"
+}

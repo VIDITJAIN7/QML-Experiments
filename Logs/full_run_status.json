@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "supervisor_pid": 40592,
+  "command": [
+    "/home/icl1/Desktop/Projects_Vidit/QML Project/.venv/bin/python",
+    "-u",
+    "Experiments/run_consistency_grover.py",
+    "--all-attacks",
+    "--data-root",
+    "/home/icl1/Desktop/Projects_Vidit/QML Project/data"
+  ],
+  "started_utc": "2026-11-13T16:41:03.603160+00:00",
+  "log": "/home/icl1/Desktop/Projects_Vidit/QML Project/Logs/consistency_full_20261113T164103Z.log",
+  "expected_trajectories": 720,
+  "expected_paired_jobs": 360,
+  "rounds_per_trajectory": 100,
+  "completed_paired_jobs": 360,
+  "updated_utc": "2026-11-14T02:13:14.537160+00:00",
+  "training_pid": 40593,
+  "last_output": "Summarized 720 completed trajectories; 0 failed jobs. /home/icl1/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/peer_trust/16f6608b359ff49c",
+  "results_directory": "/home/icl1/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/peer_trust/16f6608b359ff49c",
+  "exit_code": 0,
+  "finished_utc": "2026-11-14T02:13:14.520230+00:00",
+  "elapsed_seconds": 34330.916989977,
+  "completed_trajectories": 720,
+  "summary": "/home/icl1/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/peer_trust/16f6608b359ff49c/summary.md"
+}

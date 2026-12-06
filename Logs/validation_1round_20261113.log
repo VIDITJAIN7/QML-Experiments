@@ -1,0 +1,16 @@
+4 attack family/families; 1 settings; 1 seeds; 8 training trajectories.
+Starting 4 CPU + 0 CUDA workers; output /home/icl1/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/validation_1round/2917556a13b0b163
+[cpu bitflip q0.2_rho0.9_s1_fedavg] round 1/1 accuracy=9.819999694824219 flags=0
+[cpu signflip q0.2_rho0.9_s1_fedavg] round 1/1 accuracy=9.819999694824219 flags=0
+[cpu noise q0.2_rho0.9_s1_fedavg] round 1/1 accuracy=9.819999694824219 flags=0
+[cpu grover q0.2_rho0.9_s1_fedavg] round 1/1 accuracy=9.819999694824219 flags=0
+[cpu bitflip q0.2_rho0.9_s1_defense] round 1/1 accuracy=9.819999694824219 flags=0
+[1/4] ok: ('bitflip', 0.2, 0.9, 1)
+[cpu signflip q0.2_rho0.9_s1_defense] round 1/1 accuracy=9.819999694824219 flags=0
+[2/4] ok: ('signflip', 0.2, 0.9, 1)
+[cpu noise q0.2_rho0.9_s1_defense] round 1/1 accuracy=9.819999694824219 flags=0
+[3/4] ok: ('noise', 0.2, 0.9, 1)
+[cpu grover q0.2_rho0.9_s1_defense] round 1/1 accuracy=9.819999694824219 flags=0
+[4/4] ok: ('grover', 0.2, 0.9, 1)
+Summary: 8/8 completed trajectories; 5 graph(s) in PNG and PDF. Open /home/icl1/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/validation_1round/2917556a13b0b163/summary.md
+Summarized 8 completed trajectories; 0 failed jobs. /home/icl1/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/validation_1round/2917556a13b0b163

@@ -1,0 +1,144 @@
+{
+  "protocols": {
+    "Original": {
+      "protocol_hash": "16f6608b359ff49c09c9e7074dbf8d26a23d261a2729ba7d73f23b6dc4514dd6",
+      "clean_fedavg_accuracy_pct": 92.66399993896485,
+      "mean_defense_accuracy_pct": 86.22936098310683,
+      "clean_defense_accuracy_pct": 88.36199798583985,
+      "mean_absolute_distance_to_attack_matched_clean_baseline_pp": 6.4346389558580235,
+      "rejected_honest_pct": 74.00684210526316,
+      "rejected_active_pct": 95.55205793515047,
+      "q_sweep_accuracy_pct": {
+        "0": 88.36199798583985,
+        "0.05": 78.96399955749511,
+        "0.1": 88.258500289917,
+        "0.2": 84.79450035095215,
+        "0.3": 85.08699913024903,
+        "0.4": 84.56699905395507,
+        "0.5": 85.82249908447265
+      }
+    },
+    "Tuned": {
+      "protocol_hash": "0eba996ffbfe3237a6e1328034839f990577396d00c07c1b56c0f913ff154e8e",
+      "clean_fedavg_accuracy_pct": 92.6494987487793,
+      "mean_defense_accuracy_pct": 91.88238887786865,
+      "clean_defense_accuracy_pct": 92.4079978942871,
+      "mean_absolute_distance_to_attack_matched_clean_baseline_pp": 0.9122219721476225,
+      "rejected_honest_pct": 18.12982456140351,
+      "rejected_active_pct": 88.1254776374686,
+      "q_sweep_accuracy_pct": {
+        "0": 92.4079978942871,
+        "0.05": 91.51499938964844,
+        "0.1": 91.68299980163575,
+        "0.2": 92.83850021362305,
+        "0.3": 92.4634994506836,
+        "0.4": 91.79849891662597,
+        "0.5": 89.75299911499023
+      }
+    }
+  },
+  "matched_settings": 72,
+  "total_trajectories_per_sweep": 720,
+  "new_weight_settings": {
+    "trust_power": 1.0,
+    "trust_rise": 0.2,
+    "trust_fall": 0.3,
+    "trust_stop": 0.15,
+    "harm_reject": 0.15,
+    "loss_scale": 0.2,
+    "class_loss_scale": 0.5,
+    "accuracy_scale": 0.2
+  },
+  "performance": {
+    "short_hybrid_benchmarks": {
+      "4": {
+        "cpu_workers": 23,
+        "cuda_workers": 4,
+        "estimated_combined_rounds_per_second": 4.76036394760423
+      },
+      "8": {
+        "cpu_workers": 22,
+        "cuda_workers": 8,
+        "estimated_combined_rounds_per_second": 5.3265147164487505
+      },
+      "12": {
+        "cpu_workers": 21,
+        "cuda_workers": 12,
+        "estimated_combined_rounds_per_second": 5.073740423352612
+      }
+    },
+    "method": "Grover defense at q=.2, rho=.9. Each worker ran three full-data rounds. The rate sums inverse mean round times for rounds two and three. Other machine activity varied between trials.",
+    "clean_forward_backward_median_ms_cpu_4cores": {
+      "pennylane": 15.685,
+      "analytic": 2.734
+    },
+    "production_sample": {
+      "samples": 12,
+      "gpu_utilization_pct": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        100,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "run_vram_mib": [
+        5498,
+        5498,
+        5498,
+        5498,
+        5498,
+        5498,
+        5498,
+        5498,
+        5498,
+        5498,
+        5500,
+        5500
+      ],
+      "service_ram_gib": [
+        19.36,
+        19.37,
+        19.37,
+        19.37,
+        19.37,
+        19.38,
+        19.38,
+        19.39,
+        19.39,
+        19.4,
+        19.4,
+        19.41
+      ],
+      "average_busy_cpu_cores": 90.6
+    },
+    "systemd_start_dubai": "2026-11-29T16:59:31+04:00",
+    "systemd_finish_dubai": "2026-11-29T20:47:23+04:00",
+    "systemd_peak_ram": "19.5G",
+    "systemd_peak_swap": "0B"
+  },
+  "checkpoint_interval_rounds": 2,
+  "interruption_tests": "On CPU and CUDA the four-round test resumed from round 3 and reproduced final model tensors, client decisions and peer reports byte for byte.",
+  "production_checkpoints_verified_while_running": {
+    "cuda:0": {
+      "file": "Results_and_Graphs/peer_trust_tuned/0eba996ffbfe3237/bitflip/q0.05_rho0.9_s5_defense/checkpoint.pt",
+      "verified_round": 10,
+      "client_optimizers": 20,
+      "peer_reports": 760
+    },
+    "cpu": {
+      "file": "Results_and_Graphs/peer_trust_tuned/0eba996ffbfe3237/bitflip/q0.2_rho0.6_s4_defense/checkpoint.pt",
+      "verified_round": 10,
+      "client_optimizers": 20,
+      "peer_reports": 806
+    }
+  },
+  "completed_trajectory_artifacts": "final_model.pt and complete.json",
+  "pilot_comparison": "Results_and_Graphs/tuning_pilot/comparison.csv"
+}

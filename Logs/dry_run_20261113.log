@@ -1,0 +1,102 @@
+4 attack family/families; 18 settings; 5 seeds; 720 training trajectories.
+{
+  "attacks": [
+    "grover",
+    "noise",
+    "bitflip",
+    "signflip"
+  ],
+  "q_rho_settings": [
+    [
+      0.0,
+      0.9
+    ],
+    [
+      0.05,
+      0.9
+    ],
+    [
+      0.1,
+      0.9
+    ],
+    [
+      0.2,
+      0.0
+    ],
+    [
+      0.2,
+      0.05
+    ],
+    [
+      0.2,
+      0.1
+    ],
+    [
+      0.2,
+      0.2
+    ],
+    [
+      0.2,
+      0.3
+    ],
+    [
+      0.2,
+      0.4
+    ],
+    [
+      0.2,
+      0.5
+    ],
+    [
+      0.2,
+      0.6
+    ],
+    [
+      0.2,
+      0.7
+    ],
+    [
+      0.2,
+      0.8
+    ],
+    [
+      0.2,
+      0.9
+    ],
+    [
+      0.2,
+      1.0
+    ],
+    [
+      0.3,
+      0.9
+    ],
+    [
+      0.4,
+      0.9
+    ],
+    [
+      0.5,
+      0.9
+    ]
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "arms": [
+    "fedavg",
+    "defense"
+  ],
+  "circuit": "4+1 wires; depth=6",
+  "clients": 20,
+  "rounds": 100,
+  "server_validation_samples": 0,
+  "client_local_validation_fraction": 0.1,
+  "committee_size": 6,
+  "reviewers_per_model": 3,
+  "report_policy": "honest"
+}

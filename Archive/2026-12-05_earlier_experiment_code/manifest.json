@@ -1,0 +1,139 @@
+{
+  "created_utc": "2026-12-05T17:35:06+00:00",
+  "scope": "Earlier first-party experiment code, with snapshots of modules shared by the current MNIST evaluation.",
+  "files": [
+    {
+      "path": "Experiments/clean_readout.py",
+      "disposition": "shared source snapshot",
+      "size_bytes": 2635,
+      "mode": "0o644",
+      "sha256": "e18b87ff1a82cb201cc0ff7663ae2a018dc27559e2f86104aeac201333a04ac9"
+    },
+    {
+      "path": "Experiments/experiment_common.py",
+      "disposition": "shared source snapshot",
+      "size_bytes": 79242,
+      "mode": "0o664",
+      "sha256": "e11e8390a3d346f5395580c93dcaaecb94cce8cd2ba0a7384177aabef38bbc65"
+    },
+    {
+      "path": "Experiments/fedlad.py",
+      "disposition": "moved",
+      "size_bytes": 7948,
+      "mode": "0o664",
+      "sha256": "973fe7f2aec6821f9b1e70dbaf3e5f4b4cf3a6ed333587ba34367d29c5920f77"
+    },
+    {
+      "path": "Experiments/flame.py",
+      "disposition": "moved",
+      "size_bytes": 4215,
+      "mode": "0o664",
+      "sha256": "7c0495a08e605bd6c9d8000fd33a64945eaccc6e01520697b6e7acfa34389dbd"
+    },
+    {
+      "path": "Experiments/mnist_communication_faults.py",
+      "disposition": "moved",
+      "size_bytes": 9234,
+      "mode": "0o644",
+      "sha256": "a8582db399c8b2d77d882d761430614baad41858be7936cbaa7f8f3acdb74e48"
+    },
+    {
+      "path": "Experiments/paper_comparison.py",
+      "disposition": "shared source snapshot",
+      "size_bytes": 10775,
+      "mode": "0o644",
+      "sha256": "9a23b499ae06e08c8a8d980b7e89b1a67affe08dda7659b47d34346a2649ca7c"
+    },
+    {
+      "path": "Experiments/peer_trust_defense.py",
+      "disposition": "shared source snapshot",
+      "size_bytes": 29351,
+      "mode": "0o664",
+      "sha256": "9775b3d1dcded80b5992c72336b2c00a5e7fea05c133ee30fdba349181a16e57"
+    },
+    {
+      "path": "Experiments/plot_consistency_rounds.py",
+      "disposition": "shared source snapshot",
+      "size_bytes": 16347,
+      "mode": "0o664",
+      "sha256": "e8c0ad9d1e4dca85ad46610771f0aa7622bd85db51d8858be3f95fe1dcee11e7"
+    },
+    {
+      "path": "Experiments/plot_mnist_persistent_activation.py",
+      "disposition": "moved",
+      "size_bytes": 10481,
+      "mode": "0o644",
+      "sha256": "a44a39f6239109c68df2ca6ca00d2ee9c3cde4617cccbfe2b95ff04c488233d9"
+    },
+    {
+      "path": "Experiments/plot_paper_comparison.py",
+      "disposition": "moved",
+      "size_bytes": 5473,
+      "mode": "0o644",
+      "sha256": "27a71fdf0ca2556f5994c638ce67d2f0974efaff3fca3bc468de96d787761aec"
+    },
+    {
+      "path": "Experiments/run_consistency_bitflip.py",
+      "disposition": "moved",
+      "size_bytes": 468,
+      "mode": "0o664",
+      "sha256": "7ca536276720eef6f71341a003b4599f658cc3cc691f7d61449eae7ad19a363f"
+    },
+    {
+      "path": "Experiments/run_consistency_grover.py",
+      "disposition": "moved",
+      "size_bytes": 477,
+      "mode": "0o664",
+      "sha256": "72e6396566510bf20edf9b073b1955c7d21b85679c7121516aea30ebffefeccf"
+    },
+    {
+      "path": "Experiments/run_consistency_pauli.py",
+      "disposition": "moved",
+      "size_bytes": 470,
+      "mode": "0o664",
+      "sha256": "be6f95460af04848a8e8c1c7b4b536edef7555b254d5dedf40ddf2c11e450bd3"
+    },
+    {
+      "path": "Experiments/run_consistency_signflip.py",
+      "disposition": "moved",
+      "size_bytes": 471,
+      "mode": "0o664",
+      "sha256": "0024ccfec95efd5dede42b50c00670374db64085c9f386494fa77ff1ac053ef8"
+    },
+    {
+      "path": "Experiments/run_mnist_matched_controls.py",
+      "disposition": "moved",
+      "size_bytes": 3011,
+      "mode": "0o644",
+      "sha256": "1a5942ae190fe66e93da83f26f60c6cfd9334c9478030e04ab01636d28753458"
+    },
+    {
+      "path": "Experiments/run_rlr_signflip_mnist.py",
+      "disposition": "moved",
+      "size_bytes": 5262,
+      "mode": "0o664",
+      "sha256": "641936669f5d5b14f68ade368fdc08dcfc82a9f5157cabb060d008ae38dff635"
+    },
+    {
+      "path": "Experiments/run_tuned_local.sh",
+      "disposition": "moved",
+      "size_bytes": 1320,
+      "mode": "0o755",
+      "sha256": "f6694b7a81598b1c7a5f18758b0919602723c4d1aa0f46a0599436a703fb9ce5"
+    },
+    {
+      "path": "Experiments/start_paper_comparison.sh",
+      "disposition": "moved",
+      "size_bytes": 864,
+      "mode": "0o755",
+      "sha256": "a6dc060770665edb7699aff8af83b3d41be83f3bb52824ba326b736ad08c09e3"
+    },
+    {
+      "path": "Logs/run_full_experiments.py",
+      "disposition": "moved",
+      "size_bytes": 3469,
+      "mode": "0o664",
+      "sha256": "ddf921b98e917e6d8c260603d7a6d1921362cfcb1e660d5e59bc529ea1a61990"
+    }
+  ]
+}

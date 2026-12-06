@@ -1,0 +1,25 @@
+{
+  "max_load_workers": 24,
+  "physical_cores_used": 96,
+  "trajectories_benchmarked": 48,
+  "rounds_per_benchmark_trajectory": 1,
+  "mean_round_seconds_under_max_load": 11.615415081166626,
+  "full_sweep_trajectories": 720,
+  "full_sweep_rounds_per_trajectory": 100,
+  "simple_projected_hours": 9.679512567638854,
+  "mean_round_seconds_by_attack_arm": {
+    "grover/fedavg": 11.317834409833418,
+    "grover/defense": 11.993266216333268,
+    "noise/fedavg": 10.83106016533308,
+    "noise/defense": 11.736794439499894,
+    "bitflip/fedavg": 11.601799646166455,
+    "bitflip/defense": 12.005063859666734,
+    "signflip/fedavg": 11.423894841833468,
+    "signflip/defense": 12.013607070666694
+  },
+  "caveats": [
+    "One-round benchmark; later-round attacker history and peer-review demand may change cost.",
+    "All rounds use full MNIST, 20 clients, and the original circuits.",
+    "GPU unavailable; current CPU-only estimate."
+  ]
+}

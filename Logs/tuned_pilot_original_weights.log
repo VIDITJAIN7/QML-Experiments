@@ -1,0 +1,22 @@
+1 attack family/families; 3 settings; 2 seeds; 6 training trajectories.
+Starting 6 CPU + 0 CUDA workers; output /home/Vidit/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/tuning_pilot/original/0b100711d48163c5
+[cpu grover q0_rho0.9_s7_defense] round 10/20 accuracy=32.7400016784668 flags=4
+[cpu grover q0_rho0.9_s6_defense] round 10/20 accuracy=20.920000076293945 flags=5
+[cpu grover q0.2_rho0.9_s7_defense] round 10/20 accuracy=27.1299991607666 flags=6
+[cpu grover q0.2_rho0.9_s6_defense] round 10/20 accuracy=20.950000762939453 flags=9
+[cpu grover q0.5_rho0.9_s7_defense] round 10/20 accuracy=32.380001068115234 flags=7
+[cpu grover q0.5_rho0.9_s6_defense] round 10/20 accuracy=35.97999954223633 flags=16
+[cpu grover q0_rho0.9_s7_defense] round 20/20 accuracy=48.84000015258789 flags=17
+[1/6] ok: ('grover', 0.0, 0.9, 7)
+[cpu grover q0_rho0.9_s6_defense] round 20/20 accuracy=39.71999740600586 flags=13
+[2/6] ok: ('grover', 0.0, 0.9, 6)
+[cpu grover q0.2_rho0.9_s7_defense] round 20/20 accuracy=40.290000915527344 flags=15
+[3/6] ok: ('grover', 0.2, 0.9, 7)
+[cpu grover q0.2_rho0.9_s6_defense] round 20/20 accuracy=39.709999084472656 flags=17
+[4/6] ok: ('grover', 0.2, 0.9, 6)
+[cpu grover q0.5_rho0.9_s7_defense] round 20/20 accuracy=48.59000015258789 flags=16
+[5/6] ok: ('grover', 0.5, 0.9, 7)
+[cpu grover q0.5_rho0.9_s6_defense] round 20/20 accuracy=40.32999801635742 flags=16
+[6/6] ok: ('grover', 0.5, 0.9, 6)
+Summary: 6/24 completed trajectories; 5 graph(s) in PNG and PDF. Open /home/Vidit/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/tuning_pilot/original/0b100711d48163c5/summary.md
+Summarized 6 completed trajectories; 0 failed jobs. /home/Vidit/Desktop/Projects_Vidit/QML Project/Results_and_Graphs/tuning_pilot/original/0b100711d48163c5

@@ -1,0 +1,12 @@
+Collecting tensorboardX==2.6.4
+  Downloading tensorboardx-2.6.4-py3-none-any.whl.metadata (6.2 kB)
+Requirement already satisfied: numpy in ./.venv/cuda/lib/python3.12/site-packages (from tensorboardX==2.6.4) (2.2.6)
+Requirement already satisfied: packaging in ./.venv/cuda/lib/python3.12/site-packages (from tensorboardX==2.6.4) (26.4)
+Collecting protobuf>=3.20 (from tensorboardX==2.6.4)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Downloading tensorboardx-2.6.4-py3-none-any.whl (87 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.2/87.2 kB 408.0 kB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 1.5 MB/s eta 0:00:00
+Installing collected packages: protobuf, tensorboardX
+Successfully installed protobuf-7.36.2 tensorboardX-2.6.4

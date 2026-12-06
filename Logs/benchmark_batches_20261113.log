@@ -1,0 +1,7 @@
+{"torch": "2.7.1+cpu", "cuda_available": false, "physical_cores": 4, "threads": 4, "batch": 128}
+{"circuit": "clean", "training_batch_seconds_median": 0.01849515650064859, "training_batch_seconds_mean": 0.01993311800030521, "finite_outputs_and_gradients": true}
+{"circuit": "grover", "training_batch_seconds_median": 0.027498286500303948, "training_batch_seconds_mean": 0.027599924000090443, "finite_outputs_and_gradients": true}
+{"circuit": "noise", "training_batch_seconds_median": 0.026533210500019777, "training_batch_seconds_mean": 0.026428736833319515, "finite_outputs_and_gradients": true}
+{"circuit": "bitflip", "training_batch_seconds_median": 0.027640689500003646, "training_batch_seconds_mean": 0.027472228000078758, "finite_outputs_and_gradients": true}
+{"circuit": "signflip", "training_batch_seconds_median": 0.025421369499781576, "training_batch_seconds_mean": 0.025715959833329787, "finite_outputs_and_gradients": true}
+ALL FIVE CIRCUITS PASSED FORWARD/BACKWARD CHECKS
