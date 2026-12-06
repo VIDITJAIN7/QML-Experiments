@@ -1,0 +1,28 @@
+{
+  "parameter": "trust_power",
+  "previous": 1.0,
+  "selected": 0.75,
+  "selection_cases_per_power": 72,
+  "confirmation_cases_per_power": 48,
+  "selection_previous": {
+    "accuracy_pct": 93.28718843107332,
+    "macro_precision_pct": 93.36601283961421
+  },
+  "selection_selected": {
+    "accuracy_pct": 93.29354698059734,
+    "macro_precision_pct": 93.37248120453664
+  },
+  "confirmation_previous": {
+    "accuracy_pct": 89.40742033030938,
+    "macro_precision_pct": 89.65138396298259
+  },
+  "confirmation_selected": {
+    "accuracy_pct": 89.41759711560827,
+    "macro_precision_pct": 89.665813147443
+  },
+  "confirmation_delta_pp": {
+    "accuracy_pct": 0.010176785298895652,
+    "macro_precision_pct": 0.014429184460411193
+  },
+  "parent_protocol": "0eba996ffbfe3237a6e1328034839f990577396d00c07c1b56c0f913ff154e8e"
+}

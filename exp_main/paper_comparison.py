@@ -18,8 +18,9 @@ import mnist_baselines
 ROOT = Path(__file__).resolve().parents[1]
 OUT = core.RESULTS_ROOT
 HISTORICAL_RESULTS = ROOT / "Results_and_Graphs/paper_comparison"
-MNIST_STUDY = ROOT / "Results_and_Graphs/Non_persistent_attackers_tuned_def"
-TUNED = ROOT / "Results_and_Graphs/peer_trust_tuned/0eba996ffbfe3237/protocol.json"
+CALIBRATION = Path(__file__).resolve().parent / "calibration"
+MNIST_STUDY = CALIBRATION / "mnist"
+TUNED = CALIBRATION / "parent_protocol.json"
 ATTACKS = core.ATTACKS
 QS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5)
 RHOS = core.RHO_VALUES

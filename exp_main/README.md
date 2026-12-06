@@ -9,7 +9,13 @@ The MNIST defense uses the published peer-trust calibration with **trust power 0
 | `clean_readout.py` | Quantum readout helper used by the shared experiment module |
 | `plot_paper_comparison.py`, `plot_consistency_rounds.py` | Comparison plots and per-round reporting |
 
-New run files, tables and graphs go under [results/](results/), relative to this directory, including when the scripts are invoked from another working directory. Source datasets and published calibration files are still read from the repository root. Every local paper-comparison run records its aggregation method. Defended runs also record their trust exponent and calibration identity in the run metadata, checkpoints and completion marker.
+New run files, tables and graphs go under [results/](results/), relative to this directory, including when the scripts are invoked from another working directory. The benchmark reads the pinned calibration copies under `exp_main/calibration/`. Source datasets and the pinned CULT submodule are shared from the repository root. Every local paper-comparison run records its aggregation method. Defended runs also record their trust exponent and calibration identity in the run metadata, checkpoints and completion marker.
+
+## Shared experiment dependencies
+
+`experiment_common.py` uses its sibling copies of `peer_trust_defense.py`, `clean_readout.py` and `plot_consistency_rounds.py`. The former supplies the peer-trust implementation. The latter two support the analytic readout and round-accuracy reports, respectively.
+
+The pinned CULT source remains a separate checkout, and the Python packages are installed in the project environment. See the [runtime dependency resolution](experiment_common.py#L248) and the [environment setup](../Experiments/mnist_trust_grid/README.md). The 0.75 exponent applies to MNIST through `paper_comparison.load_config("mnist")`. The generic consistency argument defaults are listed separately in `experiment_common.py`.
 
 ## Paired MNIST clean baselines
 
