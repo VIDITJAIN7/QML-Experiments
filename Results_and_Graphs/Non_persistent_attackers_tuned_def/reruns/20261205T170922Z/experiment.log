@@ -1,0 +1,11 @@
+2026-12-05T17:25:16.111821+00:00 Clean control complete 1 fedavg
+2026-12-05T17:26:04.391809+00:00 Clean control complete 2 defense
+2026-12-05T17:26:15.490016+00:00 Clean control complete 4 fedavg
+2026-12-05T17:26:23.045364+00:00 Clean control complete 5 defense
+2026-12-05T17:26:29.822833+00:00 Clean control complete 3 fedavg
+2026-12-05T17:26:38.839843+00:00 Clean control complete 5 fedavg
+2026-12-05T17:26:45.427641+00:00 Clean control complete 3 defense
+2026-12-05T17:27:05.092297+00:00 Clean control complete 4 defense
+2026-12-05T17:27:06.908107+00:00 Clean control complete 1 defense
+2026-12-05T17:27:27.127932+00:00 Clean control complete 2 fedavg
+2026-12-05T17:27:30.120863+00:00 Finished {"name": "Non_persistent_attackers_tuned_def", "attempt": "20261205T170922Z", "stage": "clean controls and model scoring complete", "requested_suite_status": "incomplete", "requested_seed_runs": 730, "matching_seed_runs": 170, "missing_seed_runs": 560, "attack_coverage_by_activation": [{"activation_pct": 50, "method": "fedavg", "required": 120, "matched": 20, "previous_defence_references": 0}, {"activation_pct": 50, "method": "retuned_peer_trust", "required": 120, "matched": 0, "previous_defence_references": 20}, {"activation_pct": 90, "method": "fedavg", "required": 120, "matched": 120, "previous_defence_references": 0}, {"activation_pct": 90, "method": "retuned_peer_trust", "required": 120, "matched": 0, "previous_defence_references": 120}, {"activation_pct": 100, "method": "fedavg", "required": 120, "matched": 20, "previous_defence_references": 0}, {"activation_pct": 100, "method": "retuned_peer_trust", "required": 120, "matched": 0, "previous_defence_references": 20}], "plots": 12, "averaging": "arithmetic mean over seeds 1\u20135 for every plotted point", "new_clean_runs_complete": 10, "historical_fedavg_seed_runs": 160, "historical_prior_defence_seed_runs": 160, "newly_trained_attacked_seed_runs": 0, "selected_trust_power": 0.75, "fresh_series": "Fresh training covers clean controls. Historical defended scores are labeled separately in endpoint_scores.csv.", "archived_attacker_identities": "fixed within each seed and trajectory"}

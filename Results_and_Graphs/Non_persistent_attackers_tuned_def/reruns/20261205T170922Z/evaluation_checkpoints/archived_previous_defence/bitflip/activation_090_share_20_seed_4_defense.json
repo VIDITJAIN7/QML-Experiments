@@ -1,0 +1,17 @@
+{
+  "inputs": "d45b647feddad77281dc3409811874cf8e28af8b7edafc3c270397ce8e2c0628",
+  "checksum": "3799871d3db4aec0f605b40367a5addb4fbd93d4ce4d00b124fe383f86847305",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s4_defense",
+    "source_role": "archived previous defence",
+    "family": "bitflip",
+    "activation_pct": 90,
+    "malicious_client_pct": 20,
+    "seed": 4,
+    "method": "defense"
+  },
+  "metrics": {
+    "accuracy_pct": 90.81,
+    "macro_precision_pct": 90.9937106579154
+  }
+}

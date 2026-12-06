@@ -1,0 +1,17 @@
+{
+  "inputs": "401ee70c7cdae0a0b632c626fac97d073cbc25b3f0f4cacc629e137a91715e91",
+  "checksum": "3979522b76ddff99e5481126a78828c7979b46ea285699aff75c67596e978c62",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s3_fedavg",
+    "source_role": "archived unchanged FedAvg",
+    "family": "bitflip",
+    "activation_pct": 100,
+    "malicious_client_pct": 20,
+    "seed": 3,
+    "method": "fedavg"
+  },
+  "metrics": {
+    "accuracy_pct": 84.44,
+    "macro_precision_pct": 84.74788054569217
+  }
+}

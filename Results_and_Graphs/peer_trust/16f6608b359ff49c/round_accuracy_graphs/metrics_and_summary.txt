@@ -1,0 +1,64 @@
+QFL / MNIST - SIMPLE METRICS AND RESULTS
+
+Completed: 720/720 trajectories, 100 rounds each, zero failed jobs.
+Each setting has 5 seeds, 20 clients, and paired FedAvg/defence runs.
+
+PAPER ATTACK ACTIVATION
+CULT paper, section 6.3: rho=0.90 (90%) was selected for its main experiments.
+Our plotted attacker-percentage sweep also uses rho=90%: it is not higher.
+Our separate activation sweep includes 100%, which is 10 percentage points higher.
+The upstream CLI default of 80% differs from the paper's experimental choice.
+Source: https://arxiv.org/html/2605.27416v1#S6.SS3
+
+HOW TO READ THE FOUR GRAPHS
+One figure per attack, with FedAvg and defence shown side by side.
+All attacker percentages are included: q=0%, 5%, 10%, 20%, 30%, 40%, 50%.
+Colours/markers identify q; every point is the mean of 5 completed seeds.
+The black dashed reference is the actual clean FedAvg curve at q=0%.
+Endpoint labels give final accuracy. No smoothing or retraining was applied.
+
+METRICS
+q: fraction of malicious clients; q=20% means 4 attackers out of 20.
+rho: attack probability per malicious-client round. The upstream code uses
+     separate random switches for circuit poisoning and eligible update crafting.
+Round: each client trains locally, then the server combines submitted updates.
+Accuracy: percent of 10,000 normal test digits predicted correctly; higher is better.
+FedAvg: equal-weight averaging, without the peer-trust defence.
+Defence: peer validation and trust-weighted filtering/aggregation.
+Gain (pp): defence accuracy minus FedAvg accuracy, in percentage points.
+Catch active (%): actively attacked client-round updates that were rejected.
+Reject honest (%): nonattacker client-round updates rejected; lower is better.
+
+OVERALL FINAL RESULTS - ALL 18 SETTINGS, NOT JUST THE PLOTTED q SWEEP
+Accuracy columns average 90 completed trajectories per method and attack.
+Detection rates pool update decisions; their denominators differ from accuracy.
+Attack          FedAvg %  Defence %  Gain pp  Catch active %  Reject honest %
+--------------  --------  ---------  -------  --------------  ---------------
+Grover          88.70     85.57      -3.13    95.54           74.17          
+Pauli rotation  88.13     85.89      -2.24    95.51           74.42          
+Bit-flip        88.75     86.67      -2.08    95.60           73.79          
+Sign-flip       88.92     86.79      -2.13    95.56           73.65          
+All attacks     88.63     86.23      -2.40    95.55           74.01          
+
+HEAVY ATTACK EXAMPLE - q=50%, rho=90%, MEAN OF FIVE SEEDS
+Attack          FedAvg %  Defence %  Gain pp
+--------------  --------  ---------  -------
+Grover          75.71     86.91      +11.20 
+Pauli rotation  75.91     85.78      +9.87  
+Bit-flip        74.74     86.02      +11.28 
+Sign-flip       76.59     84.58      +8.00  
+
+MEANING
+Defence improved the mean in 18 of 72 attack/settings comparisons. It helped
+under heavy contamination, but usually hurt at lighter attack settings.
+Even with no attack: FedAvg 92.66% vs defence 88.36%, a 4.30-point penalty.
+The main observed weakness is excessive rejection of honest updates (~74%).
+Five-seed results can vary widely. Curves and averages do not prove universal
+robustness. These runs used honest validation reports and measured normal
+test accuracy; colluding reports and triggered attack success were not evaluated.
+
+PROVENANCE
+Protocol: 16f6608b359ff49c09c9e7074dbf8d26a23d261a2729ba7d73f23b6dc4514dd6
+Source files: ../round_means.csv, ../runs.csv, ../summary.md, ../protocol.json.
+Paper comparison concerns activation probability, not an exact numerical reproduction.
+Python source: Experiments/plot_consistency_rounds.py (repository root).

@@ -1,0 +1,12 @@
+{
+  "dataset": "mnist",
+  "attack": "clean",
+  "q": 0.0,
+  "rho": 0.0,
+  "seed": 4,
+  "arm": "fedavg",
+  "persistent_ids": [],
+  "training_examples": 60000,
+  "validation_examples": 0,
+  "device": "cpu"
+}

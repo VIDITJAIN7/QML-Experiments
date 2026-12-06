@@ -1,0 +1,731 @@
+activation_pct,family,malicious_client_pct,seed,requested_method,requested_status,current_source,previous_reference,archived_fixed_client_ids
+0,clean,0,1,fedavg,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s1_fedavg,,
+0,clean,0,2,fedavg,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s2_fedavg,,
+0,clean,0,3,fedavg,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s3_fedavg,,
+0,clean,0,4,fedavg,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s4_fedavg,,
+0,clean,0,5,fedavg,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s5_fedavg,,
+0,clean,0,1,defense,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s1_defense,,
+0,clean,0,2,defense,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s2_defense,,
+0,clean,0,3,defense,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s3_defense,,
+0,clean,0,4,defense,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s4_defense,,
+0,clean,0,5,defense,measured,Results_and_Graphs/Non_persistent_attackers_tuned_def/training/mnist/clean/q0_rho0_s5_defense,,
+50,grover,5,1,fedavg,unmeasured,,,[]
+50,grover,5,2,fedavg,unmeasured,,,[]
+50,grover,5,3,fedavg,unmeasured,,,[]
+50,grover,5,4,fedavg,unmeasured,,,[]
+50,grover,5,5,fedavg,unmeasured,,,[]
+50,grover,5,1,retuned_peer_trust,unmeasured,,,[]
+50,grover,5,2,retuned_peer_trust,unmeasured,,,[]
+50,grover,5,3,retuned_peer_trust,unmeasured,,,[]
+50,grover,5,4,retuned_peer_trust,unmeasured,,,[]
+50,grover,5,5,retuned_peer_trust,unmeasured,,,[]
+50,grover,10,1,fedavg,unmeasured,,,[]
+50,grover,10,2,fedavg,unmeasured,,,[]
+50,grover,10,3,fedavg,unmeasured,,,[]
+50,grover,10,4,fedavg,unmeasured,,,[]
+50,grover,10,5,fedavg,unmeasured,,,[]
+50,grover,10,1,retuned_peer_trust,unmeasured,,,[]
+50,grover,10,2,retuned_peer_trust,unmeasured,,,[]
+50,grover,10,3,retuned_peer_trust,unmeasured,,,[]
+50,grover,10,4,retuned_peer_trust,unmeasured,,,[]
+50,grover,10,5,retuned_peer_trust,unmeasured,,,[]
+50,grover,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s1_fedavg,,"[3, 6, 10, 16]"
+50,grover,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s2_fedavg,,"[0, 4, 12, 18]"
+50,grover,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s3_fedavg,,"[1, 2, 14, 17]"
+50,grover,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s4_fedavg,,"[3, 6, 18, 19]"
+50,grover,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s5_fedavg,,"[2, 5, 17, 19]"
+50,grover,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s1_defense,"[3, 6, 10, 16]"
+50,grover,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s2_defense,"[0, 4, 12, 18]"
+50,grover,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s3_defense,"[1, 2, 14, 17]"
+50,grover,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s4_defense,"[3, 6, 18, 19]"
+50,grover,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s5_defense,"[2, 5, 17, 19]"
+50,grover,30,1,fedavg,unmeasured,,,[]
+50,grover,30,2,fedavg,unmeasured,,,[]
+50,grover,30,3,fedavg,unmeasured,,,[]
+50,grover,30,4,fedavg,unmeasured,,,[]
+50,grover,30,5,fedavg,unmeasured,,,[]
+50,grover,30,1,retuned_peer_trust,unmeasured,,,[]
+50,grover,30,2,retuned_peer_trust,unmeasured,,,[]
+50,grover,30,3,retuned_peer_trust,unmeasured,,,[]
+50,grover,30,4,retuned_peer_trust,unmeasured,,,[]
+50,grover,30,5,retuned_peer_trust,unmeasured,,,[]
+50,grover,40,1,fedavg,unmeasured,,,[]
+50,grover,40,2,fedavg,unmeasured,,,[]
+50,grover,40,3,fedavg,unmeasured,,,[]
+50,grover,40,4,fedavg,unmeasured,,,[]
+50,grover,40,5,fedavg,unmeasured,,,[]
+50,grover,40,1,retuned_peer_trust,unmeasured,,,[]
+50,grover,40,2,retuned_peer_trust,unmeasured,,,[]
+50,grover,40,3,retuned_peer_trust,unmeasured,,,[]
+50,grover,40,4,retuned_peer_trust,unmeasured,,,[]
+50,grover,40,5,retuned_peer_trust,unmeasured,,,[]
+50,grover,50,1,fedavg,unmeasured,,,[]
+50,grover,50,2,fedavg,unmeasured,,,[]
+50,grover,50,3,fedavg,unmeasured,,,[]
+50,grover,50,4,fedavg,unmeasured,,,[]
+50,grover,50,5,fedavg,unmeasured,,,[]
+50,grover,50,1,retuned_peer_trust,unmeasured,,,[]
+50,grover,50,2,retuned_peer_trust,unmeasured,,,[]
+50,grover,50,3,retuned_peer_trust,unmeasured,,,[]
+50,grover,50,4,retuned_peer_trust,unmeasured,,,[]
+50,grover,50,5,retuned_peer_trust,unmeasured,,,[]
+50,noise,5,1,fedavg,unmeasured,,,[]
+50,noise,5,2,fedavg,unmeasured,,,[]
+50,noise,5,3,fedavg,unmeasured,,,[]
+50,noise,5,4,fedavg,unmeasured,,,[]
+50,noise,5,5,fedavg,unmeasured,,,[]
+50,noise,5,1,retuned_peer_trust,unmeasured,,,[]
+50,noise,5,2,retuned_peer_trust,unmeasured,,,[]
+50,noise,5,3,retuned_peer_trust,unmeasured,,,[]
+50,noise,5,4,retuned_peer_trust,unmeasured,,,[]
+50,noise,5,5,retuned_peer_trust,unmeasured,,,[]
+50,noise,10,1,fedavg,unmeasured,,,[]
+50,noise,10,2,fedavg,unmeasured,,,[]
+50,noise,10,3,fedavg,unmeasured,,,[]
+50,noise,10,4,fedavg,unmeasured,,,[]
+50,noise,10,5,fedavg,unmeasured,,,[]
+50,noise,10,1,retuned_peer_trust,unmeasured,,,[]
+50,noise,10,2,retuned_peer_trust,unmeasured,,,[]
+50,noise,10,3,retuned_peer_trust,unmeasured,,,[]
+50,noise,10,4,retuned_peer_trust,unmeasured,,,[]
+50,noise,10,5,retuned_peer_trust,unmeasured,,,[]
+50,noise,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s1_fedavg,,"[3, 6, 10, 16]"
+50,noise,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s2_fedavg,,"[0, 4, 12, 18]"
+50,noise,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s3_fedavg,,"[1, 2, 14, 17]"
+50,noise,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s4_fedavg,,"[3, 6, 18, 19]"
+50,noise,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s5_fedavg,,"[2, 5, 17, 19]"
+50,noise,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s1_defense,"[3, 6, 10, 16]"
+50,noise,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s2_defense,"[0, 4, 12, 18]"
+50,noise,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s3_defense,"[1, 2, 14, 17]"
+50,noise,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s4_defense,"[3, 6, 18, 19]"
+50,noise,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s5_defense,"[2, 5, 17, 19]"
+50,noise,30,1,fedavg,unmeasured,,,[]
+50,noise,30,2,fedavg,unmeasured,,,[]
+50,noise,30,3,fedavg,unmeasured,,,[]
+50,noise,30,4,fedavg,unmeasured,,,[]
+50,noise,30,5,fedavg,unmeasured,,,[]
+50,noise,30,1,retuned_peer_trust,unmeasured,,,[]
+50,noise,30,2,retuned_peer_trust,unmeasured,,,[]
+50,noise,30,3,retuned_peer_trust,unmeasured,,,[]
+50,noise,30,4,retuned_peer_trust,unmeasured,,,[]
+50,noise,30,5,retuned_peer_trust,unmeasured,,,[]
+50,noise,40,1,fedavg,unmeasured,,,[]
+50,noise,40,2,fedavg,unmeasured,,,[]
+50,noise,40,3,fedavg,unmeasured,,,[]
+50,noise,40,4,fedavg,unmeasured,,,[]
+50,noise,40,5,fedavg,unmeasured,,,[]
+50,noise,40,1,retuned_peer_trust,unmeasured,,,[]
+50,noise,40,2,retuned_peer_trust,unmeasured,,,[]
+50,noise,40,3,retuned_peer_trust,unmeasured,,,[]
+50,noise,40,4,retuned_peer_trust,unmeasured,,,[]
+50,noise,40,5,retuned_peer_trust,unmeasured,,,[]
+50,noise,50,1,fedavg,unmeasured,,,[]
+50,noise,50,2,fedavg,unmeasured,,,[]
+50,noise,50,3,fedavg,unmeasured,,,[]
+50,noise,50,4,fedavg,unmeasured,,,[]
+50,noise,50,5,fedavg,unmeasured,,,[]
+50,noise,50,1,retuned_peer_trust,unmeasured,,,[]
+50,noise,50,2,retuned_peer_trust,unmeasured,,,[]
+50,noise,50,3,retuned_peer_trust,unmeasured,,,[]
+50,noise,50,4,retuned_peer_trust,unmeasured,,,[]
+50,noise,50,5,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,5,1,fedavg,unmeasured,,,[]
+50,bitflip,5,2,fedavg,unmeasured,,,[]
+50,bitflip,5,3,fedavg,unmeasured,,,[]
+50,bitflip,5,4,fedavg,unmeasured,,,[]
+50,bitflip,5,5,fedavg,unmeasured,,,[]
+50,bitflip,5,1,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,5,2,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,5,3,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,5,4,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,5,5,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,10,1,fedavg,unmeasured,,,[]
+50,bitflip,10,2,fedavg,unmeasured,,,[]
+50,bitflip,10,3,fedavg,unmeasured,,,[]
+50,bitflip,10,4,fedavg,unmeasured,,,[]
+50,bitflip,10,5,fedavg,unmeasured,,,[]
+50,bitflip,10,1,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,10,2,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,10,3,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,10,4,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,10,5,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s1_fedavg,,"[3, 6, 10, 16]"
+50,bitflip,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s2_fedavg,,"[0, 4, 12, 18]"
+50,bitflip,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s3_fedavg,,"[1, 2, 14, 17]"
+50,bitflip,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s4_fedavg,,"[3, 6, 18, 19]"
+50,bitflip,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s5_fedavg,,"[2, 5, 17, 19]"
+50,bitflip,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s1_defense,"[3, 6, 10, 16]"
+50,bitflip,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s2_defense,"[0, 4, 12, 18]"
+50,bitflip,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s3_defense,"[1, 2, 14, 17]"
+50,bitflip,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s4_defense,"[3, 6, 18, 19]"
+50,bitflip,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s5_defense,"[2, 5, 17, 19]"
+50,bitflip,30,1,fedavg,unmeasured,,,[]
+50,bitflip,30,2,fedavg,unmeasured,,,[]
+50,bitflip,30,3,fedavg,unmeasured,,,[]
+50,bitflip,30,4,fedavg,unmeasured,,,[]
+50,bitflip,30,5,fedavg,unmeasured,,,[]
+50,bitflip,30,1,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,30,2,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,30,3,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,30,4,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,30,5,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,40,1,fedavg,unmeasured,,,[]
+50,bitflip,40,2,fedavg,unmeasured,,,[]
+50,bitflip,40,3,fedavg,unmeasured,,,[]
+50,bitflip,40,4,fedavg,unmeasured,,,[]
+50,bitflip,40,5,fedavg,unmeasured,,,[]
+50,bitflip,40,1,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,40,2,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,40,3,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,40,4,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,40,5,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,50,1,fedavg,unmeasured,,,[]
+50,bitflip,50,2,fedavg,unmeasured,,,[]
+50,bitflip,50,3,fedavg,unmeasured,,,[]
+50,bitflip,50,4,fedavg,unmeasured,,,[]
+50,bitflip,50,5,fedavg,unmeasured,,,[]
+50,bitflip,50,1,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,50,2,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,50,3,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,50,4,retuned_peer_trust,unmeasured,,,[]
+50,bitflip,50,5,retuned_peer_trust,unmeasured,,,[]
+50,signflip,5,1,fedavg,unmeasured,,,[]
+50,signflip,5,2,fedavg,unmeasured,,,[]
+50,signflip,5,3,fedavg,unmeasured,,,[]
+50,signflip,5,4,fedavg,unmeasured,,,[]
+50,signflip,5,5,fedavg,unmeasured,,,[]
+50,signflip,5,1,retuned_peer_trust,unmeasured,,,[]
+50,signflip,5,2,retuned_peer_trust,unmeasured,,,[]
+50,signflip,5,3,retuned_peer_trust,unmeasured,,,[]
+50,signflip,5,4,retuned_peer_trust,unmeasured,,,[]
+50,signflip,5,5,retuned_peer_trust,unmeasured,,,[]
+50,signflip,10,1,fedavg,unmeasured,,,[]
+50,signflip,10,2,fedavg,unmeasured,,,[]
+50,signflip,10,3,fedavg,unmeasured,,,[]
+50,signflip,10,4,fedavg,unmeasured,,,[]
+50,signflip,10,5,fedavg,unmeasured,,,[]
+50,signflip,10,1,retuned_peer_trust,unmeasured,,,[]
+50,signflip,10,2,retuned_peer_trust,unmeasured,,,[]
+50,signflip,10,3,retuned_peer_trust,unmeasured,,,[]
+50,signflip,10,4,retuned_peer_trust,unmeasured,,,[]
+50,signflip,10,5,retuned_peer_trust,unmeasured,,,[]
+50,signflip,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s1_fedavg,,"[3, 6, 10, 16]"
+50,signflip,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s2_fedavg,,"[0, 4, 12, 18]"
+50,signflip,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s3_fedavg,,"[1, 2, 14, 17]"
+50,signflip,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s4_fedavg,,"[3, 6, 18, 19]"
+50,signflip,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s5_fedavg,,"[2, 5, 17, 19]"
+50,signflip,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s1_defense,"[3, 6, 10, 16]"
+50,signflip,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s2_defense,"[0, 4, 12, 18]"
+50,signflip,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s3_defense,"[1, 2, 14, 17]"
+50,signflip,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s4_defense,"[3, 6, 18, 19]"
+50,signflip,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s5_defense,"[2, 5, 17, 19]"
+50,signflip,30,1,fedavg,unmeasured,,,[]
+50,signflip,30,2,fedavg,unmeasured,,,[]
+50,signflip,30,3,fedavg,unmeasured,,,[]
+50,signflip,30,4,fedavg,unmeasured,,,[]
+50,signflip,30,5,fedavg,unmeasured,,,[]
+50,signflip,30,1,retuned_peer_trust,unmeasured,,,[]
+50,signflip,30,2,retuned_peer_trust,unmeasured,,,[]
+50,signflip,30,3,retuned_peer_trust,unmeasured,,,[]
+50,signflip,30,4,retuned_peer_trust,unmeasured,,,[]
+50,signflip,30,5,retuned_peer_trust,unmeasured,,,[]
+50,signflip,40,1,fedavg,unmeasured,,,[]
+50,signflip,40,2,fedavg,unmeasured,,,[]
+50,signflip,40,3,fedavg,unmeasured,,,[]
+50,signflip,40,4,fedavg,unmeasured,,,[]
+50,signflip,40,5,fedavg,unmeasured,,,[]
+50,signflip,40,1,retuned_peer_trust,unmeasured,,,[]
+50,signflip,40,2,retuned_peer_trust,unmeasured,,,[]
+50,signflip,40,3,retuned_peer_trust,unmeasured,,,[]
+50,signflip,40,4,retuned_peer_trust,unmeasured,,,[]
+50,signflip,40,5,retuned_peer_trust,unmeasured,,,[]
+50,signflip,50,1,fedavg,unmeasured,,,[]
+50,signflip,50,2,fedavg,unmeasured,,,[]
+50,signflip,50,3,fedavg,unmeasured,,,[]
+50,signflip,50,4,fedavg,unmeasured,,,[]
+50,signflip,50,5,fedavg,unmeasured,,,[]
+50,signflip,50,1,retuned_peer_trust,unmeasured,,,[]
+50,signflip,50,2,retuned_peer_trust,unmeasured,,,[]
+50,signflip,50,3,retuned_peer_trust,unmeasured,,,[]
+50,signflip,50,4,retuned_peer_trust,unmeasured,,,[]
+50,signflip,50,5,retuned_peer_trust,unmeasured,,,[]
+90,grover,5,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s1_fedavg,,[3]
+90,grover,5,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s2_fedavg,,[12]
+90,grover,5,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s3_fedavg,,[14]
+90,grover,5,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s4_fedavg,,[19]
+90,grover,5,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s5_fedavg,,[2]
+90,grover,5,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s1_defense,[3]
+90,grover,5,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s2_defense,[12]
+90,grover,5,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s3_defense,[14]
+90,grover,5,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s4_defense,[19]
+90,grover,5,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s5_defense,[2]
+90,grover,10,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s1_fedavg,,"[3, 16]"
+90,grover,10,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s2_fedavg,,"[4, 12]"
+90,grover,10,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s3_fedavg,,"[2, 14]"
+90,grover,10,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s4_fedavg,,"[3, 19]"
+90,grover,10,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s5_fedavg,,"[2, 5]"
+90,grover,10,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s1_defense,"[3, 16]"
+90,grover,10,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s2_defense,"[4, 12]"
+90,grover,10,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s3_defense,"[2, 14]"
+90,grover,10,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s4_defense,"[3, 19]"
+90,grover,10,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s5_defense,"[2, 5]"
+90,grover,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s1_fedavg,,"[3, 6, 10, 16]"
+90,grover,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s2_fedavg,,"[0, 4, 12, 18]"
+90,grover,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s3_fedavg,,"[1, 2, 14, 17]"
+90,grover,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s4_fedavg,,"[3, 6, 18, 19]"
+90,grover,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s5_fedavg,,"[2, 5, 17, 19]"
+90,grover,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s1_defense,"[3, 6, 10, 16]"
+90,grover,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s2_defense,"[0, 4, 12, 18]"
+90,grover,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s3_defense,"[1, 2, 14, 17]"
+90,grover,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s4_defense,"[3, 6, 18, 19]"
+90,grover,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s5_defense,"[2, 5, 17, 19]"
+90,grover,30,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s1_fedavg,,"[2, 3, 6, 10, 14, 16]"
+90,grover,30,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s2_fedavg,,"[0, 4, 5, 9, 12, 18]"
+90,grover,30,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s3_fedavg,,"[1, 2, 4, 14, 16, 17]"
+90,grover,30,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s4_fedavg,,"[3, 4, 6, 13, 18, 19]"
+90,grover,30,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s5_fedavg,,"[1, 2, 5, 12, 17, 19]"
+90,grover,30,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s1_defense,"[2, 3, 6, 10, 14, 16]"
+90,grover,30,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s2_defense,"[0, 4, 5, 9, 12, 18]"
+90,grover,30,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s3_defense,"[1, 2, 4, 14, 16, 17]"
+90,grover,30,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s4_defense,"[3, 4, 6, 13, 18, 19]"
+90,grover,30,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s5_defense,"[1, 2, 5, 12, 17, 19]"
+90,grover,40,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s1_fedavg,,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,grover,40,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s2_fedavg,,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,grover,40,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,grover,40,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,grover,40,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,grover,40,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s1_defense,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,grover,40,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s2_defense,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,grover,40,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,grover,40,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s4_defense,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,grover,40,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,grover,50,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s1_fedavg,,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,grover,50,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s2_fedavg,,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,grover,50,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,grover,50,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,grover,50,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,grover,50,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s1_defense,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,grover,50,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s2_defense,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,grover,50,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,grover,50,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s4_defense,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,grover,50,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,noise,5,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s1_fedavg,,[3]
+90,noise,5,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s2_fedavg,,[12]
+90,noise,5,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s3_fedavg,,[14]
+90,noise,5,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s4_fedavg,,[19]
+90,noise,5,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s5_fedavg,,[2]
+90,noise,5,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s1_defense,[3]
+90,noise,5,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s2_defense,[12]
+90,noise,5,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s3_defense,[14]
+90,noise,5,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s4_defense,[19]
+90,noise,5,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s5_defense,[2]
+90,noise,10,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s1_fedavg,,"[3, 16]"
+90,noise,10,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s2_fedavg,,"[4, 12]"
+90,noise,10,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s3_fedavg,,"[2, 14]"
+90,noise,10,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s4_fedavg,,"[3, 19]"
+90,noise,10,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s5_fedavg,,"[2, 5]"
+90,noise,10,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s1_defense,"[3, 16]"
+90,noise,10,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s2_defense,"[4, 12]"
+90,noise,10,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s3_defense,"[2, 14]"
+90,noise,10,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s4_defense,"[3, 19]"
+90,noise,10,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s5_defense,"[2, 5]"
+90,noise,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s1_fedavg,,"[3, 6, 10, 16]"
+90,noise,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s2_fedavg,,"[0, 4, 12, 18]"
+90,noise,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s3_fedavg,,"[1, 2, 14, 17]"
+90,noise,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s4_fedavg,,"[3, 6, 18, 19]"
+90,noise,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s5_fedavg,,"[2, 5, 17, 19]"
+90,noise,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s1_defense,"[3, 6, 10, 16]"
+90,noise,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s2_defense,"[0, 4, 12, 18]"
+90,noise,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s3_defense,"[1, 2, 14, 17]"
+90,noise,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s4_defense,"[3, 6, 18, 19]"
+90,noise,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s5_defense,"[2, 5, 17, 19]"
+90,noise,30,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s1_fedavg,,"[2, 3, 6, 10, 14, 16]"
+90,noise,30,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s2_fedavg,,"[0, 4, 5, 9, 12, 18]"
+90,noise,30,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s3_fedavg,,"[1, 2, 4, 14, 16, 17]"
+90,noise,30,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s4_fedavg,,"[3, 4, 6, 13, 18, 19]"
+90,noise,30,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s5_fedavg,,"[1, 2, 5, 12, 17, 19]"
+90,noise,30,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s1_defense,"[2, 3, 6, 10, 14, 16]"
+90,noise,30,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s2_defense,"[0, 4, 5, 9, 12, 18]"
+90,noise,30,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s3_defense,"[1, 2, 4, 14, 16, 17]"
+90,noise,30,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s4_defense,"[3, 4, 6, 13, 18, 19]"
+90,noise,30,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s5_defense,"[1, 2, 5, 12, 17, 19]"
+90,noise,40,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s1_fedavg,,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,noise,40,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s2_fedavg,,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,noise,40,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,noise,40,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,noise,40,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,noise,40,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s1_defense,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,noise,40,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s2_defense,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,noise,40,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,noise,40,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s4_defense,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,noise,40,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,noise,50,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s1_fedavg,,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,noise,50,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s2_fedavg,,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,noise,50,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,noise,50,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,noise,50,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,noise,50,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s1_defense,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,noise,50,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s2_defense,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,noise,50,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,noise,50,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s4_defense,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,noise,50,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,bitflip,5,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s1_fedavg,,[3]
+90,bitflip,5,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s2_fedavg,,[12]
+90,bitflip,5,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s3_fedavg,,[14]
+90,bitflip,5,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s4_fedavg,,[19]
+90,bitflip,5,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s5_fedavg,,[2]
+90,bitflip,5,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s1_defense,[3]
+90,bitflip,5,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s2_defense,[12]
+90,bitflip,5,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s3_defense,[14]
+90,bitflip,5,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s4_defense,[19]
+90,bitflip,5,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s5_defense,[2]
+90,bitflip,10,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s1_fedavg,,"[3, 16]"
+90,bitflip,10,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s2_fedavg,,"[4, 12]"
+90,bitflip,10,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s3_fedavg,,"[2, 14]"
+90,bitflip,10,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s4_fedavg,,"[3, 19]"
+90,bitflip,10,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s5_fedavg,,"[2, 5]"
+90,bitflip,10,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s1_defense,"[3, 16]"
+90,bitflip,10,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s2_defense,"[4, 12]"
+90,bitflip,10,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s3_defense,"[2, 14]"
+90,bitflip,10,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s4_defense,"[3, 19]"
+90,bitflip,10,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s5_defense,"[2, 5]"
+90,bitflip,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s1_fedavg,,"[3, 6, 10, 16]"
+90,bitflip,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s2_fedavg,,"[0, 4, 12, 18]"
+90,bitflip,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s3_fedavg,,"[1, 2, 14, 17]"
+90,bitflip,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s4_fedavg,,"[3, 6, 18, 19]"
+90,bitflip,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s5_fedavg,,"[2, 5, 17, 19]"
+90,bitflip,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s1_defense,"[3, 6, 10, 16]"
+90,bitflip,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s2_defense,"[0, 4, 12, 18]"
+90,bitflip,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s3_defense,"[1, 2, 14, 17]"
+90,bitflip,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s4_defense,"[3, 6, 18, 19]"
+90,bitflip,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s5_defense,"[2, 5, 17, 19]"
+90,bitflip,30,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s1_fedavg,,"[2, 3, 6, 10, 14, 16]"
+90,bitflip,30,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s2_fedavg,,"[0, 4, 5, 9, 12, 18]"
+90,bitflip,30,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s3_fedavg,,"[1, 2, 4, 14, 16, 17]"
+90,bitflip,30,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s4_fedavg,,"[3, 4, 6, 13, 18, 19]"
+90,bitflip,30,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s5_fedavg,,"[1, 2, 5, 12, 17, 19]"
+90,bitflip,30,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s1_defense,"[2, 3, 6, 10, 14, 16]"
+90,bitflip,30,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s2_defense,"[0, 4, 5, 9, 12, 18]"
+90,bitflip,30,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s3_defense,"[1, 2, 4, 14, 16, 17]"
+90,bitflip,30,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s4_defense,"[3, 4, 6, 13, 18, 19]"
+90,bitflip,30,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s5_defense,"[1, 2, 5, 12, 17, 19]"
+90,bitflip,40,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s1_fedavg,,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,bitflip,40,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s2_fedavg,,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,bitflip,40,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,bitflip,40,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,bitflip,40,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,bitflip,40,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s1_defense,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,bitflip,40,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s2_defense,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,bitflip,40,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,bitflip,40,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s4_defense,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,bitflip,40,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,bitflip,50,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s1_fedavg,,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,bitflip,50,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s2_fedavg,,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,bitflip,50,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,bitflip,50,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,bitflip,50,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,bitflip,50,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s1_defense,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,bitflip,50,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s2_defense,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,bitflip,50,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,bitflip,50,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s4_defense,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,bitflip,50,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,signflip,5,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s1_fedavg,,[3]
+90,signflip,5,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s2_fedavg,,[12]
+90,signflip,5,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s3_fedavg,,[14]
+90,signflip,5,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s4_fedavg,,[19]
+90,signflip,5,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s5_fedavg,,[2]
+90,signflip,5,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s1_defense,[3]
+90,signflip,5,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s2_defense,[12]
+90,signflip,5,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s3_defense,[14]
+90,signflip,5,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s4_defense,[19]
+90,signflip,5,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s5_defense,[2]
+90,signflip,10,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s1_fedavg,,"[3, 16]"
+90,signflip,10,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s2_fedavg,,"[4, 12]"
+90,signflip,10,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s3_fedavg,,"[2, 14]"
+90,signflip,10,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s4_fedavg,,"[3, 19]"
+90,signflip,10,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s5_fedavg,,"[2, 5]"
+90,signflip,10,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s1_defense,"[3, 16]"
+90,signflip,10,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s2_defense,"[4, 12]"
+90,signflip,10,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s3_defense,"[2, 14]"
+90,signflip,10,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s4_defense,"[3, 19]"
+90,signflip,10,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s5_defense,"[2, 5]"
+90,signflip,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s1_fedavg,,"[3, 6, 10, 16]"
+90,signflip,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s2_fedavg,,"[0, 4, 12, 18]"
+90,signflip,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s3_fedavg,,"[1, 2, 14, 17]"
+90,signflip,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s4_fedavg,,"[3, 6, 18, 19]"
+90,signflip,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s5_fedavg,,"[2, 5, 17, 19]"
+90,signflip,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s1_defense,"[3, 6, 10, 16]"
+90,signflip,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s2_defense,"[0, 4, 12, 18]"
+90,signflip,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s3_defense,"[1, 2, 14, 17]"
+90,signflip,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s4_defense,"[3, 6, 18, 19]"
+90,signflip,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s5_defense,"[2, 5, 17, 19]"
+90,signflip,30,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s1_fedavg,,"[2, 3, 6, 10, 14, 16]"
+90,signflip,30,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s2_fedavg,,"[0, 4, 5, 9, 12, 18]"
+90,signflip,30,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s3_fedavg,,"[1, 2, 4, 14, 16, 17]"
+90,signflip,30,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s4_fedavg,,"[3, 4, 6, 13, 18, 19]"
+90,signflip,30,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s5_fedavg,,"[1, 2, 5, 12, 17, 19]"
+90,signflip,30,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s1_defense,"[2, 3, 6, 10, 14, 16]"
+90,signflip,30,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s2_defense,"[0, 4, 5, 9, 12, 18]"
+90,signflip,30,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s3_defense,"[1, 2, 4, 14, 16, 17]"
+90,signflip,30,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s4_defense,"[3, 4, 6, 13, 18, 19]"
+90,signflip,30,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s5_defense,"[1, 2, 5, 12, 17, 19]"
+90,signflip,40,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s1_fedavg,,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,signflip,40,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s2_fedavg,,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,signflip,40,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,signflip,40,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,signflip,40,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,signflip,40,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s1_defense,"[2, 3, 4, 6, 10, 14, 16, 17]"
+90,signflip,40,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s2_defense,"[0, 3, 4, 5, 9, 10, 12, 18]"
+90,signflip,40,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 14, 16, 17]"
+90,signflip,40,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s4_defense,"[0, 3, 4, 6, 13, 17, 18, 19]"
+90,signflip,40,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 17, 19]"
+90,signflip,50,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s1_fedavg,,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,signflip,50,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s2_fedavg,,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,signflip,50,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s3_fedavg,,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,signflip,50,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s4_fedavg,,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,signflip,50,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s5_fedavg,,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+90,signflip,50,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s1_defense,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]"
+90,signflip,50,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s2_defense,"[0, 1, 3, 4, 5, 9, 10, 12, 17, 18]"
+90,signflip,50,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s3_defense,"[1, 2, 4, 6, 7, 12, 14, 15, 16, 17]"
+90,signflip,50,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s4_defense,"[0, 3, 4, 6, 11, 12, 13, 17, 18, 19]"
+90,signflip,50,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s5_defense,"[1, 2, 5, 10, 11, 12, 13, 17, 18, 19]"
+100,grover,5,1,fedavg,unmeasured,,,[]
+100,grover,5,2,fedavg,unmeasured,,,[]
+100,grover,5,3,fedavg,unmeasured,,,[]
+100,grover,5,4,fedavg,unmeasured,,,[]
+100,grover,5,5,fedavg,unmeasured,,,[]
+100,grover,5,1,retuned_peer_trust,unmeasured,,,[]
+100,grover,5,2,retuned_peer_trust,unmeasured,,,[]
+100,grover,5,3,retuned_peer_trust,unmeasured,,,[]
+100,grover,5,4,retuned_peer_trust,unmeasured,,,[]
+100,grover,5,5,retuned_peer_trust,unmeasured,,,[]
+100,grover,10,1,fedavg,unmeasured,,,[]
+100,grover,10,2,fedavg,unmeasured,,,[]
+100,grover,10,3,fedavg,unmeasured,,,[]
+100,grover,10,4,fedavg,unmeasured,,,[]
+100,grover,10,5,fedavg,unmeasured,,,[]
+100,grover,10,1,retuned_peer_trust,unmeasured,,,[]
+100,grover,10,2,retuned_peer_trust,unmeasured,,,[]
+100,grover,10,3,retuned_peer_trust,unmeasured,,,[]
+100,grover,10,4,retuned_peer_trust,unmeasured,,,[]
+100,grover,10,5,retuned_peer_trust,unmeasured,,,[]
+100,grover,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s1_fedavg,,"[3, 6, 10, 16]"
+100,grover,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s2_fedavg,,"[0, 4, 12, 18]"
+100,grover,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s3_fedavg,,"[1, 2, 14, 17]"
+100,grover,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s4_fedavg,,"[3, 6, 18, 19]"
+100,grover,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s5_fedavg,,"[2, 5, 17, 19]"
+100,grover,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s1_defense,"[3, 6, 10, 16]"
+100,grover,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s2_defense,"[0, 4, 12, 18]"
+100,grover,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s3_defense,"[1, 2, 14, 17]"
+100,grover,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s4_defense,"[3, 6, 18, 19]"
+100,grover,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s5_defense,"[2, 5, 17, 19]"
+100,grover,30,1,fedavg,unmeasured,,,[]
+100,grover,30,2,fedavg,unmeasured,,,[]
+100,grover,30,3,fedavg,unmeasured,,,[]
+100,grover,30,4,fedavg,unmeasured,,,[]
+100,grover,30,5,fedavg,unmeasured,,,[]
+100,grover,30,1,retuned_peer_trust,unmeasured,,,[]
+100,grover,30,2,retuned_peer_trust,unmeasured,,,[]
+100,grover,30,3,retuned_peer_trust,unmeasured,,,[]
+100,grover,30,4,retuned_peer_trust,unmeasured,,,[]
+100,grover,30,5,retuned_peer_trust,unmeasured,,,[]
+100,grover,40,1,fedavg,unmeasured,,,[]
+100,grover,40,2,fedavg,unmeasured,,,[]
+100,grover,40,3,fedavg,unmeasured,,,[]
+100,grover,40,4,fedavg,unmeasured,,,[]
+100,grover,40,5,fedavg,unmeasured,,,[]
+100,grover,40,1,retuned_peer_trust,unmeasured,,,[]
+100,grover,40,2,retuned_peer_trust,unmeasured,,,[]
+100,grover,40,3,retuned_peer_trust,unmeasured,,,[]
+100,grover,40,4,retuned_peer_trust,unmeasured,,,[]
+100,grover,40,5,retuned_peer_trust,unmeasured,,,[]
+100,grover,50,1,fedavg,unmeasured,,,[]
+100,grover,50,2,fedavg,unmeasured,,,[]
+100,grover,50,3,fedavg,unmeasured,,,[]
+100,grover,50,4,fedavg,unmeasured,,,[]
+100,grover,50,5,fedavg,unmeasured,,,[]
+100,grover,50,1,retuned_peer_trust,unmeasured,,,[]
+100,grover,50,2,retuned_peer_trust,unmeasured,,,[]
+100,grover,50,3,retuned_peer_trust,unmeasured,,,[]
+100,grover,50,4,retuned_peer_trust,unmeasured,,,[]
+100,grover,50,5,retuned_peer_trust,unmeasured,,,[]
+100,noise,5,1,fedavg,unmeasured,,,[]
+100,noise,5,2,fedavg,unmeasured,,,[]
+100,noise,5,3,fedavg,unmeasured,,,[]
+100,noise,5,4,fedavg,unmeasured,,,[]
+100,noise,5,5,fedavg,unmeasured,,,[]
+100,noise,5,1,retuned_peer_trust,unmeasured,,,[]
+100,noise,5,2,retuned_peer_trust,unmeasured,,,[]
+100,noise,5,3,retuned_peer_trust,unmeasured,,,[]
+100,noise,5,4,retuned_peer_trust,unmeasured,,,[]
+100,noise,5,5,retuned_peer_trust,unmeasured,,,[]
+100,noise,10,1,fedavg,unmeasured,,,[]
+100,noise,10,2,fedavg,unmeasured,,,[]
+100,noise,10,3,fedavg,unmeasured,,,[]
+100,noise,10,4,fedavg,unmeasured,,,[]
+100,noise,10,5,fedavg,unmeasured,,,[]
+100,noise,10,1,retuned_peer_trust,unmeasured,,,[]
+100,noise,10,2,retuned_peer_trust,unmeasured,,,[]
+100,noise,10,3,retuned_peer_trust,unmeasured,,,[]
+100,noise,10,4,retuned_peer_trust,unmeasured,,,[]
+100,noise,10,5,retuned_peer_trust,unmeasured,,,[]
+100,noise,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s1_fedavg,,"[3, 6, 10, 16]"
+100,noise,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s2_fedavg,,"[0, 4, 12, 18]"
+100,noise,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s3_fedavg,,"[1, 2, 14, 17]"
+100,noise,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s4_fedavg,,"[3, 6, 18, 19]"
+100,noise,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s5_fedavg,,"[2, 5, 17, 19]"
+100,noise,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s1_defense,"[3, 6, 10, 16]"
+100,noise,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s2_defense,"[0, 4, 12, 18]"
+100,noise,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s3_defense,"[1, 2, 14, 17]"
+100,noise,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s4_defense,"[3, 6, 18, 19]"
+100,noise,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s5_defense,"[2, 5, 17, 19]"
+100,noise,30,1,fedavg,unmeasured,,,[]
+100,noise,30,2,fedavg,unmeasured,,,[]
+100,noise,30,3,fedavg,unmeasured,,,[]
+100,noise,30,4,fedavg,unmeasured,,,[]
+100,noise,30,5,fedavg,unmeasured,,,[]
+100,noise,30,1,retuned_peer_trust,unmeasured,,,[]
+100,noise,30,2,retuned_peer_trust,unmeasured,,,[]
+100,noise,30,3,retuned_peer_trust,unmeasured,,,[]
+100,noise,30,4,retuned_peer_trust,unmeasured,,,[]
+100,noise,30,5,retuned_peer_trust,unmeasured,,,[]
+100,noise,40,1,fedavg,unmeasured,,,[]
+100,noise,40,2,fedavg,unmeasured,,,[]
+100,noise,40,3,fedavg,unmeasured,,,[]
+100,noise,40,4,fedavg,unmeasured,,,[]
+100,noise,40,5,fedavg,unmeasured,,,[]
+100,noise,40,1,retuned_peer_trust,unmeasured,,,[]
+100,noise,40,2,retuned_peer_trust,unmeasured,,,[]
+100,noise,40,3,retuned_peer_trust,unmeasured,,,[]
+100,noise,40,4,retuned_peer_trust,unmeasured,,,[]
+100,noise,40,5,retuned_peer_trust,unmeasured,,,[]
+100,noise,50,1,fedavg,unmeasured,,,[]
+100,noise,50,2,fedavg,unmeasured,,,[]
+100,noise,50,3,fedavg,unmeasured,,,[]
+100,noise,50,4,fedavg,unmeasured,,,[]
+100,noise,50,5,fedavg,unmeasured,,,[]
+100,noise,50,1,retuned_peer_trust,unmeasured,,,[]
+100,noise,50,2,retuned_peer_trust,unmeasured,,,[]
+100,noise,50,3,retuned_peer_trust,unmeasured,,,[]
+100,noise,50,4,retuned_peer_trust,unmeasured,,,[]
+100,noise,50,5,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,5,1,fedavg,unmeasured,,,[]
+100,bitflip,5,2,fedavg,unmeasured,,,[]
+100,bitflip,5,3,fedavg,unmeasured,,,[]
+100,bitflip,5,4,fedavg,unmeasured,,,[]
+100,bitflip,5,5,fedavg,unmeasured,,,[]
+100,bitflip,5,1,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,5,2,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,5,3,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,5,4,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,5,5,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,10,1,fedavg,unmeasured,,,[]
+100,bitflip,10,2,fedavg,unmeasured,,,[]
+100,bitflip,10,3,fedavg,unmeasured,,,[]
+100,bitflip,10,4,fedavg,unmeasured,,,[]
+100,bitflip,10,5,fedavg,unmeasured,,,[]
+100,bitflip,10,1,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,10,2,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,10,3,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,10,4,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,10,5,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s1_fedavg,,"[3, 6, 10, 16]"
+100,bitflip,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s2_fedavg,,"[0, 4, 12, 18]"
+100,bitflip,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s3_fedavg,,"[1, 2, 14, 17]"
+100,bitflip,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s4_fedavg,,"[3, 6, 18, 19]"
+100,bitflip,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s5_fedavg,,"[2, 5, 17, 19]"
+100,bitflip,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s1_defense,"[3, 6, 10, 16]"
+100,bitflip,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s2_defense,"[0, 4, 12, 18]"
+100,bitflip,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s3_defense,"[1, 2, 14, 17]"
+100,bitflip,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s4_defense,"[3, 6, 18, 19]"
+100,bitflip,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s5_defense,"[2, 5, 17, 19]"
+100,bitflip,30,1,fedavg,unmeasured,,,[]
+100,bitflip,30,2,fedavg,unmeasured,,,[]
+100,bitflip,30,3,fedavg,unmeasured,,,[]
+100,bitflip,30,4,fedavg,unmeasured,,,[]
+100,bitflip,30,5,fedavg,unmeasured,,,[]
+100,bitflip,30,1,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,30,2,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,30,3,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,30,4,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,30,5,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,40,1,fedavg,unmeasured,,,[]
+100,bitflip,40,2,fedavg,unmeasured,,,[]
+100,bitflip,40,3,fedavg,unmeasured,,,[]
+100,bitflip,40,4,fedavg,unmeasured,,,[]
+100,bitflip,40,5,fedavg,unmeasured,,,[]
+100,bitflip,40,1,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,40,2,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,40,3,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,40,4,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,40,5,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,50,1,fedavg,unmeasured,,,[]
+100,bitflip,50,2,fedavg,unmeasured,,,[]
+100,bitflip,50,3,fedavg,unmeasured,,,[]
+100,bitflip,50,4,fedavg,unmeasured,,,[]
+100,bitflip,50,5,fedavg,unmeasured,,,[]
+100,bitflip,50,1,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,50,2,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,50,3,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,50,4,retuned_peer_trust,unmeasured,,,[]
+100,bitflip,50,5,retuned_peer_trust,unmeasured,,,[]
+100,signflip,5,1,fedavg,unmeasured,,,[]
+100,signflip,5,2,fedavg,unmeasured,,,[]
+100,signflip,5,3,fedavg,unmeasured,,,[]
+100,signflip,5,4,fedavg,unmeasured,,,[]
+100,signflip,5,5,fedavg,unmeasured,,,[]
+100,signflip,5,1,retuned_peer_trust,unmeasured,,,[]
+100,signflip,5,2,retuned_peer_trust,unmeasured,,,[]
+100,signflip,5,3,retuned_peer_trust,unmeasured,,,[]
+100,signflip,5,4,retuned_peer_trust,unmeasured,,,[]
+100,signflip,5,5,retuned_peer_trust,unmeasured,,,[]
+100,signflip,10,1,fedavg,unmeasured,,,[]
+100,signflip,10,2,fedavg,unmeasured,,,[]
+100,signflip,10,3,fedavg,unmeasured,,,[]
+100,signflip,10,4,fedavg,unmeasured,,,[]
+100,signflip,10,5,fedavg,unmeasured,,,[]
+100,signflip,10,1,retuned_peer_trust,unmeasured,,,[]
+100,signflip,10,2,retuned_peer_trust,unmeasured,,,[]
+100,signflip,10,3,retuned_peer_trust,unmeasured,,,[]
+100,signflip,10,4,retuned_peer_trust,unmeasured,,,[]
+100,signflip,10,5,retuned_peer_trust,unmeasured,,,[]
+100,signflip,20,1,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s1_fedavg,,"[3, 6, 10, 16]"
+100,signflip,20,2,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s2_fedavg,,"[0, 4, 12, 18]"
+100,signflip,20,3,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s3_fedavg,,"[1, 2, 14, 17]"
+100,signflip,20,4,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s4_fedavg,,"[3, 6, 18, 19]"
+100,signflip,20,5,fedavg,archived unchanged FedAvg,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s5_fedavg,,"[2, 5, 17, 19]"
+100,signflip,20,1,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s1_defense,"[3, 6, 10, 16]"
+100,signflip,20,2,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s2_defense,"[0, 4, 12, 18]"
+100,signflip,20,3,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s3_defense,"[1, 2, 14, 17]"
+100,signflip,20,4,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s4_defense,"[3, 6, 18, 19]"
+100,signflip,20,5,retuned_peer_trust,unmeasured,,Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s5_defense,"[2, 5, 17, 19]"
+100,signflip,30,1,fedavg,unmeasured,,,[]
+100,signflip,30,2,fedavg,unmeasured,,,[]
+100,signflip,30,3,fedavg,unmeasured,,,[]
+100,signflip,30,4,fedavg,unmeasured,,,[]
+100,signflip,30,5,fedavg,unmeasured,,,[]
+100,signflip,30,1,retuned_peer_trust,unmeasured,,,[]
+100,signflip,30,2,retuned_peer_trust,unmeasured,,,[]
+100,signflip,30,3,retuned_peer_trust,unmeasured,,,[]
+100,signflip,30,4,retuned_peer_trust,unmeasured,,,[]
+100,signflip,30,5,retuned_peer_trust,unmeasured,,,[]
+100,signflip,40,1,fedavg,unmeasured,,,[]
+100,signflip,40,2,fedavg,unmeasured,,,[]
+100,signflip,40,3,fedavg,unmeasured,,,[]
+100,signflip,40,4,fedavg,unmeasured,,,[]
+100,signflip,40,5,fedavg,unmeasured,,,[]
+100,signflip,40,1,retuned_peer_trust,unmeasured,,,[]
+100,signflip,40,2,retuned_peer_trust,unmeasured,,,[]
+100,signflip,40,3,retuned_peer_trust,unmeasured,,,[]
+100,signflip,40,4,retuned_peer_trust,unmeasured,,,[]
+100,signflip,40,5,retuned_peer_trust,unmeasured,,,[]
+100,signflip,50,1,fedavg,unmeasured,,,[]
+100,signflip,50,2,fedavg,unmeasured,,,[]
+100,signflip,50,3,fedavg,unmeasured,,,[]
+100,signflip,50,4,fedavg,unmeasured,,,[]
+100,signflip,50,5,fedavg,unmeasured,,,[]
+100,signflip,50,1,retuned_peer_trust,unmeasured,,,[]
+100,signflip,50,2,retuned_peer_trust,unmeasured,,,[]
+100,signflip,50,3,retuned_peer_trust,unmeasured,,,[]
+100,signflip,50,4,retuned_peer_trust,unmeasured,,,[]
+100,signflip,50,5,retuned_peer_trust,unmeasured,,,[]

@@ -1,0 +1,17 @@
+{
+  "inputs": "f278174feda41e872032d403b99fba9ce65abe90c85abb5f06a79c1f0736257c",
+  "checksum": "b426e7161d01ab01f8e1f92beab9add2ed3299cf360f87032e5db5d04b493873",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s4_fedavg",
+    "source_role": "archived unchanged FedAvg",
+    "family": "signflip",
+    "activation_pct": 90,
+    "malicious_client_pct": 20,
+    "seed": 4,
+    "method": "fedavg"
+  },
+  "metrics": {
+    "accuracy_pct": 91.1,
+    "macro_precision_pct": 91.434031481083
+  }
+}

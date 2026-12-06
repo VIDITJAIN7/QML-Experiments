@@ -1,0 +1,17 @@
+{
+  "inputs": "ec3ced8111a6c198ef366ac72edec1f5f3932b5112ceb93fdd77d602cce18933",
+  "checksum": "70f103767564e65808ff0d8105f108bec26baee9d6de8e907335c9d5def89d4b",
+  "labels": {
+    "source_directory": "Results_and_Graphs/Non_persistent_attackers_tuned_def/reruns/20261205T170922Z/training/mnist/clean/q0_rho0_s4_fedavg",
+    "source_role": "fresh clean control",
+    "family": "clean",
+    "activation_pct": 0,
+    "malicious_client_pct": 0,
+    "seed": 4,
+    "method": "fedavg"
+  },
+  "metrics": {
+    "accuracy_pct": 94.33,
+    "macro_precision_pct": 94.3905199413328
+  }
+}

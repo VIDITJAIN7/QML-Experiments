@@ -1,0 +1,17 @@
+{
+  "inputs": "8be234ed4145abe3f3d069ff3ca4d9479ad6c6ec5050361a15039669de312ffd",
+  "checksum": "e7b48ab2603ce77fe145f50e27f615d49d046a3b4b746b75cffa17ebdb65b1ab",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s4_fedavg",
+    "source_role": "archived unchanged FedAvg",
+    "family": "grover",
+    "activation_pct": 90,
+    "malicious_client_pct": 30,
+    "seed": 4,
+    "method": "fedavg"
+  },
+  "metrics": {
+    "accuracy_pct": 86.91,
+    "macro_precision_pct": 87.16698530149984
+  }
+}

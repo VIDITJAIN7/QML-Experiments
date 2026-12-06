@@ -1,0 +1,35 @@
+{
+  "protocol_hash": "0eba996ffbfe3237a6e1328034839f990577396d00c07c1b56c0f913ff154e8e",
+  "q_values": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "rho": 0.9,
+  "rounds": 100,
+  "seeds_per_curve": 5,
+  "figures": 4,
+  "curve_groups": 56,
+  "plotted_points": 5600,
+  "all_endpoints_match_complete_results": true,
+  "paper_source": "https://arxiv.org/html/2605.27416v1#S6.SS3",
+  "input_sha256": {
+    "round_means.csv": "bfe70ea07cfaf9f4ff2b0f439167865e107302aa14e8ba889c1ef31f2c024cd5",
+    "runs.csv": "2efa3d8e56290c0e43de27c91f6722e73eb2475095fe2d67a70a765726b3e91d",
+    "protocol.json": "bf8cb0a03a5af21ff22cbbd7489714f4aec6b58a0c81e9e96d4be49f74b00e74"
+  },
+  "figure_sha256": {
+    "grover_accuracy_vs_rounds.png": "dbb775c8cd2a730d3e9b7b77b58fb2529706182c97bda7389067284911a078ef",
+    "grover_accuracy_vs_rounds.svg": "05b363593f1062fd20395951f2b2a0e6ff70de68f6a41ac466197bb71910fd37",
+    "pauli_accuracy_vs_rounds.png": "ba347b200effb75015f05d86d9ee97d8b70069b25d23b3ea14b18f8a388f0c2d",
+    "pauli_accuracy_vs_rounds.svg": "ea711a2d91f2323b8b4ecbb55ca46931d6fee087f8392d4b4b7ad282165aaf03",
+    "bitflip_accuracy_vs_rounds.png": "5c8a80eceeeef2e9448c467bfc644c574f15a784d53fd961c5aca695feaaabc2",
+    "bitflip_accuracy_vs_rounds.svg": "1e1408f6fbf9c5e80fe65511d97eda71d4fd842895cb21ddf59741cbbf3e9369",
+    "signflip_accuracy_vs_rounds.png": "6e9316541ce6d4382f6af35410fd0adc3bca80baf7b36a09754bbe59026beca8",
+    "signflip_accuracy_vs_rounds.svg": "2364b4d6bf2d1fb8b7ff9cef07fb59eeec76f446a95646d4934a62b71acac576"
+  }
+}

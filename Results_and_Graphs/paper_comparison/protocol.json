@@ -1,0 +1,106 @@
+{
+  "paper": "https://arxiv.org/html/2605.27416v1#S6.SS1",
+  "release": "30570586cfe2cc0984434da6cb1ec6a9483d86c5",
+  "datasets": {
+    "mnist": {
+      "train": 60000,
+      "test": 10000,
+      "data_qubits": 4,
+      "ancilla": 1,
+      "depth": 6
+    },
+    "cifar": {
+      "train": 50000,
+      "test": 10000,
+      "data_qubits": 8,
+      "ancilla": 1,
+      "depth": 4
+    }
+  },
+  "rounds": 100,
+  "clients": 20,
+  "participation": 1.0,
+  "dirichlet_alpha": 0.9,
+  "partition_seed": 1,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "local_epochs": 1,
+  "local_batch_size": 128,
+  "drop_last": true,
+  "training": "Released CULT client and dataset QNodes. CIFAR bit-flip and sign-flip factory wrappers unpack the two arguments of their released QNodes.",
+  "persistent_attackers": true,
+  "attacker_selection": "First q*20 clients in a NumPy permutation seeded by the run seed, fixed for the trajectory and shared across arms and attack families. Original per-seed IDs are unpublished.",
+  "arms": [
+    "Clean FedAvg",
+    "Attacked FedAvg",
+    "Attacked tuned peer-trust"
+  ],
+  "grids": {
+    "malicious_client_fraction_at_rho_0.9": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "poisoning_probability_at_q_0.2": [
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  "clean": "One clean FedAvg control per dataset and seed is shared by the four reports.",
+  "trajectories_per_dataset": 685,
+  "full_data_fedavg": true,
+  "local_validation_fraction_defense": 0.1,
+  "evaluation": "Clean test accuracy on every round. CIFAR training uses random crop and horizontal flip. Local validation and test use the evaluation transform.",
+  "tuned_defense": {
+    "trust_rise": 0.2,
+    "trust_fall": 0.3,
+    "trust_stop": 0.15,
+    "trust_power": 1.0,
+    "harm_reject": 0.15,
+    "loss_scale": 0.2,
+    "class_loss_scale": 0.5,
+    "accuracy_scale": 0.2,
+    "committee_size": 6,
+    "reviewers_per_model": 3,
+    "bootstrap_rounds": 3,
+    "clip_multiplier": 1.5,
+    "audit_fraction": 0.2,
+    "trust_high": 0.7,
+    "initial_trust": 0.5,
+    "trust_review": 0.6,
+    "validation_samples": 128,
+    "min_class_samples": 2,
+    "dbscan_eps": 0.0,
+    "dbscan_min_samples": 3,
+    "dbscan_eps_factor": 1.25,
+    "cluster_margin": 0.01,
+    "report_policy": "honest"
+  },
+  "checkpoint": "Round 1, then every 5 rounds; completed models retained. RNG, optimizer, update history, trust and measured rounds restored.",
+  "scientific_source_sha256": {
+    "Experiments/paper_comparison.py": "9a23b499ae06e08c8a8d980b7e89b1a67affe08dda7659b47d34346a2649ca7c",
+    "Experiments/experiment_common.py": "e11e8390a3d346f5395580c93dcaaecb94cce8cd2ba0a7384177aabef38bbc65",
+    "Experiments/peer_trust_defense.py": "9775b3d1dcded80b5992c72336b2c00a5e7fea05c133ee30fdba349181a16e57"
+  }
+}

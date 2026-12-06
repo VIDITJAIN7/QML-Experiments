@@ -1,0 +1,23 @@
+{
+  "dataset": "mnist",
+  "attack": "signflip",
+  "q": 0.5,
+  "rho": 0.9,
+  "seed": 3,
+  "arm": "fedavg",
+  "persistent_ids": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    12,
+    14,
+    15,
+    16,
+    17
+  ],
+  "training_examples": 60000,
+  "validation_examples": 0,
+  "device": "cpu"
+}

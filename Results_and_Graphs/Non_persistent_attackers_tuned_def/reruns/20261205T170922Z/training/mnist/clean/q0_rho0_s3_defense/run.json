@@ -1,0 +1,12 @@
+{
+  "dataset": "mnist",
+  "attack": "clean",
+  "q": 0.0,
+  "rho": 0.0,
+  "seed": 3,
+  "arm": "defense",
+  "persistent_ids": [],
+  "training_examples": 53996,
+  "validation_examples": 6004,
+  "device": "cpu"
+}

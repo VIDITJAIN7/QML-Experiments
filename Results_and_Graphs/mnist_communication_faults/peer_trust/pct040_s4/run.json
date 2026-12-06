@@ -1,0 +1,7 @@
+{
+  "seed": 4,
+  "affected_update_pct": 40,
+  "arm": "peer_trust",
+  "training_examples": 53996,
+  "validation_examples": 6004
+}

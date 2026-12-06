@@ -1,0 +1,22 @@
+{
+  "experiment": "Non_persistent_attackers_tuned_def",
+  "stage": "fresh clean controls and archive scores complete",
+  "planned_clean_runs": 10,
+  "final_models_total": 340,
+  "new_attacked_runs": 0,
+  "started_utc": "2026-12-05T12:24:59.620324+00:00",
+  "last_launch_utc": "2026-12-05T12:33:44.667105+00:00",
+  "finished_clean_runs": 10,
+  "name": "Non_persistent_attackers_tuned_def",
+  "plots": 12,
+  "averaging": "arithmetic mean over seeds 1\u20135 for every plotted point",
+  "new_clean_runs_complete": 10,
+  "historical_fedavg_seed_runs": 160,
+  "historical_prior_defence_seed_runs": 160,
+  "newly_trained_attacked_seed_runs": 0,
+  "selected_trust_power": 0.75,
+  "fresh_series": "Clean only. Prior defensive attack references retain their original weights.",
+  "archived_attacker_identities": "fixed within each seed and trajectory",
+  "finished_utc": "2026-12-05T12:42:21.788650+00:00",
+  "final_models_scored": 340
+}

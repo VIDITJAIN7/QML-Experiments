@@ -1,0 +1,7 @@
+{
+  "seed": 3,
+  "affected_update_pct": 90,
+  "arm": "fedavg",
+  "training_examples": 60000,
+  "validation_examples": 0
+}

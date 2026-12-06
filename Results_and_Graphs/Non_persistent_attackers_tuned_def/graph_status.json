@@ -1,0 +1,13 @@
+{
+  "name": "Non_persistent_attackers_tuned_def",
+  "stage": "fresh clean controls and archive scores complete",
+  "plots": 12,
+  "averaging": "arithmetic mean over seeds 1\u20135 for every plotted point",
+  "new_clean_runs_complete": 10,
+  "historical_fedavg_seed_runs": 160,
+  "historical_prior_defence_seed_runs": 160,
+  "newly_trained_attacked_seed_runs": 0,
+  "selected_trust_power": 0.75,
+  "fresh_series": "Clean only. Prior defensive attack references retain their original weights.",
+  "archived_attacker_identities": "fixed within each seed and trajectory"
+}

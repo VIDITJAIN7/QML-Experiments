@@ -1,0 +1,17 @@
+{
+  "inputs": "7a1109f151e357c3cc84a2b5e90ba1a5c955bf735602bcfd8d945c165f7cfb20",
+  "checksum": "074971e6394ec6834377b3682a1352f97145df32fe2697d3c5352d4d861b6dff",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s1_defense",
+    "source_role": "archived previous defence",
+    "family": "noise",
+    "activation_pct": 90,
+    "malicious_client_pct": 5,
+    "seed": 1,
+    "method": "defense"
+  },
+  "metrics": {
+    "accuracy_pct": 85.05,
+    "macro_precision_pct": 84.85123744818546
+  }
+}

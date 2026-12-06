@@ -1,0 +1,151 @@
+run_id,experiment_activation_pct,dataset,seed,model_condition,family,method,malicious_client_pct,malicious_client_count,total_clients,circuit_activation_pct,persistent_client_ids,source_directory,status,rounds_observed,round100_accuracy_pct
+act090_clean_clients00_fedavg_s1,90,MNIST,1,clean control,clean,FedAvg,0,0,20,0,[],Results_and_Graphs/mnist_persistent_activation_comparison/activation_090/clean_controls/mnist/clean/q0_rho0_s1_fedavg,fresh clean control complete,100,84.63999938964844
+act090_clean_clients00_defense_s1,90,MNIST,1,clean control,clean,Tuned peer-trust,0,0,20,0,[],Results_and_Graphs/mnist_persistent_activation_comparison/activation_090/clean_controls/mnist/clean/q0_rho0_s1_defense,fresh clean control complete,100,84.30999755859375
+act090_grover_clients05_fedavg_s1,90,MNIST,1,persistent clients,grover,FedAvg,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s1_fedavg,archived attack run complete,100,83.5
+act090_grover_clients05_defense_s1,90,MNIST,1,persistent clients,grover,Tuned peer-trust,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/grover/q0.05_rho0.9_s1_defense,archived attack run complete,100,84.93000030517578
+act090_grover_clients10_fedavg_s1,90,MNIST,1,persistent clients,grover,FedAvg,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s1_fedavg,archived attack run complete,100,91.95999908447266
+act090_grover_clients10_defense_s1,90,MNIST,1,persistent clients,grover,Tuned peer-trust,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.1_rho0.9_s1_defense,archived attack run complete,100,92.18000030517578
+act090_grover_clients20_fedavg_s1,90,MNIST,1,persistent clients,grover,FedAvg,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s1_fedavg,archived attack run complete,100,88.43000030517578
+act090_grover_clients20_defense_s1,90,MNIST,1,persistent clients,grover,Tuned peer-trust,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.9_s1_defense,archived attack run complete,100,91.38999938964844
+act090_grover_clients30_fedavg_s1,90,MNIST,1,persistent clients,grover,FedAvg,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s1_fedavg,archived attack run complete,100,85.68000030517578
+act090_grover_clients30_defense_s1,90,MNIST,1,persistent clients,grover,Tuned peer-trust,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s1_defense,archived attack run complete,100,77.3800048828125
+act090_grover_clients40_fedavg_s1,90,MNIST,1,persistent clients,grover,FedAvg,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s1_fedavg,archived attack run complete,100,79.05999755859375
+act090_grover_clients40_defense_s1,90,MNIST,1,persistent clients,grover,Tuned peer-trust,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/grover/q0.4_rho0.9_s1_defense,archived attack run complete,100,78.40999603271484
+act090_grover_clients50_fedavg_s1,90,MNIST,1,persistent clients,grover,FedAvg,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s1_fedavg,archived attack run complete,100,71.49000549316406
+act090_grover_clients50_defense_s1,90,MNIST,1,persistent clients,grover,Tuned peer-trust,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/grover/q0.5_rho0.9_s1_defense,archived attack run complete,100,72.23999786376953
+act090_noise_clients05_fedavg_s1,90,MNIST,1,persistent clients,noise,FedAvg,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s1_fedavg,archived attack run complete,100,83.47000122070312
+act090_noise_clients05_defense_s1,90,MNIST,1,persistent clients,noise,Tuned peer-trust,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/noise/q0.05_rho0.9_s1_defense,archived attack run complete,100,85.04999542236328
+act090_noise_clients10_fedavg_s1,90,MNIST,1,persistent clients,noise,FedAvg,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s1_fedavg,archived attack run complete,100,92.48999786376953
+act090_noise_clients10_defense_s1,90,MNIST,1,persistent clients,noise,Tuned peer-trust,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.1_rho0.9_s1_defense,archived attack run complete,100,82.86000061035156
+act090_noise_clients20_fedavg_s1,90,MNIST,1,persistent clients,noise,FedAvg,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s1_fedavg,archived attack run complete,100,91.15999603271484
+act090_noise_clients20_defense_s1,90,MNIST,1,persistent clients,noise,Tuned peer-trust,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.9_s1_defense,archived attack run complete,100,92.3499984741211
+act090_noise_clients30_fedavg_s1,90,MNIST,1,persistent clients,noise,FedAvg,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s1_fedavg,archived attack run complete,100,87.0
+act090_noise_clients30_defense_s1,90,MNIST,1,persistent clients,noise,Tuned peer-trust,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.3_rho0.9_s1_defense,archived attack run complete,100,75.97000122070312
+act090_noise_clients40_fedavg_s1,90,MNIST,1,persistent clients,noise,FedAvg,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s1_fedavg,archived attack run complete,100,80.1500015258789
+act090_noise_clients40_defense_s1,90,MNIST,1,persistent clients,noise,Tuned peer-trust,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/noise/q0.4_rho0.9_s1_defense,archived attack run complete,100,73.81999969482422
+act090_noise_clients50_fedavg_s1,90,MNIST,1,persistent clients,noise,FedAvg,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s1_fedavg,archived attack run complete,100,67.8699951171875
+act090_noise_clients50_defense_s1,90,MNIST,1,persistent clients,noise,Tuned peer-trust,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/noise/q0.5_rho0.9_s1_defense,archived attack run complete,100,42.82999801635742
+act090_bitflip_clients05_fedavg_s1,90,MNIST,1,persistent clients,bitflip,FedAvg,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s1_fedavg,archived attack run complete,100,83.4000015258789
+act090_bitflip_clients05_defense_s1,90,MNIST,1,persistent clients,bitflip,Tuned peer-trust,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/bitflip/q0.05_rho0.9_s1_defense,archived attack run complete,100,84.93000030517578
+act090_bitflip_clients10_fedavg_s1,90,MNIST,1,persistent clients,bitflip,FedAvg,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s1_fedavg,archived attack run complete,100,91.81999969482422
+act090_bitflip_clients10_defense_s1,90,MNIST,1,persistent clients,bitflip,Tuned peer-trust,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.1_rho0.9_s1_defense,archived attack run complete,100,92.13999938964844
+act090_bitflip_clients20_fedavg_s1,90,MNIST,1,persistent clients,bitflip,FedAvg,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s1_fedavg,archived attack run complete,100,87.7300033569336
+act090_bitflip_clients20_defense_s1,90,MNIST,1,persistent clients,bitflip,Tuned peer-trust,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.9_s1_defense,archived attack run complete,100,91.23999786376953
+act090_bitflip_clients30_fedavg_s1,90,MNIST,1,persistent clients,bitflip,FedAvg,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s1_fedavg,archived attack run complete,100,84.12000274658203
+act090_bitflip_clients30_defense_s1,90,MNIST,1,persistent clients,bitflip,Tuned peer-trust,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.3_rho0.9_s1_defense,archived attack run complete,100,77.43000030517578
+act090_bitflip_clients40_fedavg_s1,90,MNIST,1,persistent clients,bitflip,FedAvg,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s1_fedavg,archived attack run complete,100,78.8499984741211
+act090_bitflip_clients40_defense_s1,90,MNIST,1,persistent clients,bitflip,Tuned peer-trust,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.4_rho0.9_s1_defense,archived attack run complete,100,78.63999938964844
+act090_bitflip_clients50_fedavg_s1,90,MNIST,1,persistent clients,bitflip,FedAvg,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s1_fedavg,archived attack run complete,100,73.13999938964844
+act090_bitflip_clients50_defense_s1,90,MNIST,1,persistent clients,bitflip,Tuned peer-trust,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.5_rho0.9_s1_defense,archived attack run complete,100,71.63999938964844
+act090_signflip_clients05_fedavg_s1,90,MNIST,1,persistent clients,signflip,FedAvg,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s1_fedavg,archived attack run complete,100,83.54000091552734
+act090_signflip_clients05_defense_s1,90,MNIST,1,persistent clients,signflip,Tuned peer-trust,5,1,20,90,[3],Results_and_Graphs/paper_comparison/mnist/signflip/q0.05_rho0.9_s1_defense,archived attack run complete,100,84.93000030517578
+act090_signflip_clients10_fedavg_s1,90,MNIST,1,persistent clients,signflip,FedAvg,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s1_fedavg,archived attack run complete,100,92.08999633789062
+act090_signflip_clients10_defense_s1,90,MNIST,1,persistent clients,signflip,Tuned peer-trust,10,2,20,90,"[3, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.1_rho0.9_s1_defense,archived attack run complete,100,92.18000030517578
+act090_signflip_clients20_fedavg_s1,90,MNIST,1,persistent clients,signflip,FedAvg,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s1_fedavg,archived attack run complete,100,88.62000274658203
+act090_signflip_clients20_defense_s1,90,MNIST,1,persistent clients,signflip,Tuned peer-trust,20,4,20,90,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.9_s1_defense,archived attack run complete,100,91.39999389648438
+act090_signflip_clients30_fedavg_s1,90,MNIST,1,persistent clients,signflip,FedAvg,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s1_fedavg,archived attack run complete,100,80.33999633789062
+act090_signflip_clients30_defense_s1,90,MNIST,1,persistent clients,signflip,Tuned peer-trust,30,6,20,90,"[2, 3, 6, 10, 14, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.3_rho0.9_s1_defense,archived attack run complete,100,77.2800064086914
+act090_signflip_clients40_fedavg_s1,90,MNIST,1,persistent clients,signflip,FedAvg,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s1_fedavg,archived attack run complete,100,72.79000091552734
+act090_signflip_clients40_defense_s1,90,MNIST,1,persistent clients,signflip,Tuned peer-trust,40,8,20,90,"[2, 3, 4, 6, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.4_rho0.9_s1_defense,archived attack run complete,100,77.70000457763672
+act090_signflip_clients50_fedavg_s1,90,MNIST,1,persistent clients,signflip,FedAvg,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s1_fedavg,archived attack run complete,100,72.30999755859375
+act090_signflip_clients50_defense_s1,90,MNIST,1,persistent clients,signflip,Tuned peer-trust,50,10,20,90,"[1, 2, 3, 4, 6, 7, 10, 14, 16, 17]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.5_rho0.9_s1_defense,archived attack run complete,100,72.23999786376953
+act050_clean_clients00_fedavg_s1,50,MNIST,1,clean control,clean,FedAvg,0,0,20,0,[],Results_and_Graphs/mnist_persistent_activation_comparison/activation_050/clean_controls/mnist/clean/q0_rho0_s1_fedavg,fresh clean control complete,100,84.63999938964844
+act050_clean_clients00_defense_s1,50,MNIST,1,clean control,clean,Tuned peer-trust,0,0,20,0,[],Results_and_Graphs/mnist_persistent_activation_comparison/activation_050/clean_controls/mnist/clean/q0_rho0_s1_defense,fresh clean control complete,100,84.30999755859375
+act050_grover_clients05_fedavg_s1,50,MNIST,1,persistent clients,grover,FedAvg,5,1,20,50,[],,unmeasured,0,
+act050_grover_clients05_defense_s1,50,MNIST,1,persistent clients,grover,Tuned peer-trust,5,1,20,50,[],,unmeasured,0,
+act050_grover_clients10_fedavg_s1,50,MNIST,1,persistent clients,grover,FedAvg,10,2,20,50,[],,unmeasured,0,
+act050_grover_clients10_defense_s1,50,MNIST,1,persistent clients,grover,Tuned peer-trust,10,2,20,50,[],,unmeasured,0,
+act050_grover_clients20_fedavg_s1,50,MNIST,1,persistent clients,grover,FedAvg,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s1_fedavg,archived attack run complete,100,88.12999725341797
+act050_grover_clients20_defense_s1,50,MNIST,1,persistent clients,grover,Tuned peer-trust,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho0.5_s1_defense,archived attack run complete,100,85.63999938964844
+act050_grover_clients30_fedavg_s1,50,MNIST,1,persistent clients,grover,FedAvg,30,6,20,50,[],,unmeasured,0,
+act050_grover_clients30_defense_s1,50,MNIST,1,persistent clients,grover,Tuned peer-trust,30,6,20,50,[],,unmeasured,0,
+act050_grover_clients40_fedavg_s1,50,MNIST,1,persistent clients,grover,FedAvg,40,8,20,50,[],,unmeasured,0,
+act050_grover_clients40_defense_s1,50,MNIST,1,persistent clients,grover,Tuned peer-trust,40,8,20,50,[],,unmeasured,0,
+act050_grover_clients50_fedavg_s1,50,MNIST,1,persistent clients,grover,FedAvg,50,10,20,50,[],,unmeasured,0,
+act050_grover_clients50_defense_s1,50,MNIST,1,persistent clients,grover,Tuned peer-trust,50,10,20,50,[],,unmeasured,0,
+act050_noise_clients05_fedavg_s1,50,MNIST,1,persistent clients,noise,FedAvg,5,1,20,50,[],,unmeasured,0,
+act050_noise_clients05_defense_s1,50,MNIST,1,persistent clients,noise,Tuned peer-trust,5,1,20,50,[],,unmeasured,0,
+act050_noise_clients10_fedavg_s1,50,MNIST,1,persistent clients,noise,FedAvg,10,2,20,50,[],,unmeasured,0,
+act050_noise_clients10_defense_s1,50,MNIST,1,persistent clients,noise,Tuned peer-trust,10,2,20,50,[],,unmeasured,0,
+act050_noise_clients20_fedavg_s1,50,MNIST,1,persistent clients,noise,FedAvg,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s1_fedavg,archived attack run complete,100,90.06999969482422
+act050_noise_clients20_defense_s1,50,MNIST,1,persistent clients,noise,Tuned peer-trust,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s1_defense,archived attack run complete,100,85.72999572753906
+act050_noise_clients30_fedavg_s1,50,MNIST,1,persistent clients,noise,FedAvg,30,6,20,50,[],,unmeasured,0,
+act050_noise_clients30_defense_s1,50,MNIST,1,persistent clients,noise,Tuned peer-trust,30,6,20,50,[],,unmeasured,0,
+act050_noise_clients40_fedavg_s1,50,MNIST,1,persistent clients,noise,FedAvg,40,8,20,50,[],,unmeasured,0,
+act050_noise_clients40_defense_s1,50,MNIST,1,persistent clients,noise,Tuned peer-trust,40,8,20,50,[],,unmeasured,0,
+act050_noise_clients50_fedavg_s1,50,MNIST,1,persistent clients,noise,FedAvg,50,10,20,50,[],,unmeasured,0,
+act050_noise_clients50_defense_s1,50,MNIST,1,persistent clients,noise,Tuned peer-trust,50,10,20,50,[],,unmeasured,0,
+act050_bitflip_clients05_fedavg_s1,50,MNIST,1,persistent clients,bitflip,FedAvg,5,1,20,50,[],,unmeasured,0,
+act050_bitflip_clients05_defense_s1,50,MNIST,1,persistent clients,bitflip,Tuned peer-trust,5,1,20,50,[],,unmeasured,0,
+act050_bitflip_clients10_fedavg_s1,50,MNIST,1,persistent clients,bitflip,FedAvg,10,2,20,50,[],,unmeasured,0,
+act050_bitflip_clients10_defense_s1,50,MNIST,1,persistent clients,bitflip,Tuned peer-trust,10,2,20,50,[],,unmeasured,0,
+act050_bitflip_clients20_fedavg_s1,50,MNIST,1,persistent clients,bitflip,FedAvg,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s1_fedavg,archived attack run complete,100,87.88999938964844
+act050_bitflip_clients20_defense_s1,50,MNIST,1,persistent clients,bitflip,Tuned peer-trust,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho0.5_s1_defense,archived attack run complete,100,85.63999938964844
+act050_bitflip_clients30_fedavg_s1,50,MNIST,1,persistent clients,bitflip,FedAvg,30,6,20,50,[],,unmeasured,0,
+act050_bitflip_clients30_defense_s1,50,MNIST,1,persistent clients,bitflip,Tuned peer-trust,30,6,20,50,[],,unmeasured,0,
+act050_bitflip_clients40_fedavg_s1,50,MNIST,1,persistent clients,bitflip,FedAvg,40,8,20,50,[],,unmeasured,0,
+act050_bitflip_clients40_defense_s1,50,MNIST,1,persistent clients,bitflip,Tuned peer-trust,40,8,20,50,[],,unmeasured,0,
+act050_bitflip_clients50_fedavg_s1,50,MNIST,1,persistent clients,bitflip,FedAvg,50,10,20,50,[],,unmeasured,0,
+act050_bitflip_clients50_defense_s1,50,MNIST,1,persistent clients,bitflip,Tuned peer-trust,50,10,20,50,[],,unmeasured,0,
+act050_signflip_clients05_fedavg_s1,50,MNIST,1,persistent clients,signflip,FedAvg,5,1,20,50,[],,unmeasured,0,
+act050_signflip_clients05_defense_s1,50,MNIST,1,persistent clients,signflip,Tuned peer-trust,5,1,20,50,[],,unmeasured,0,
+act050_signflip_clients10_fedavg_s1,50,MNIST,1,persistent clients,signflip,FedAvg,10,2,20,50,[],,unmeasured,0,
+act050_signflip_clients10_defense_s1,50,MNIST,1,persistent clients,signflip,Tuned peer-trust,10,2,20,50,[],,unmeasured,0,
+act050_signflip_clients20_fedavg_s1,50,MNIST,1,persistent clients,signflip,FedAvg,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s1_fedavg,archived attack run complete,100,90.90999603271484
+act050_signflip_clients20_defense_s1,50,MNIST,1,persistent clients,signflip,Tuned peer-trust,20,4,20,50,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s1_defense,archived attack run complete,100,85.63999938964844
+act050_signflip_clients30_fedavg_s1,50,MNIST,1,persistent clients,signflip,FedAvg,30,6,20,50,[],,unmeasured,0,
+act050_signflip_clients30_defense_s1,50,MNIST,1,persistent clients,signflip,Tuned peer-trust,30,6,20,50,[],,unmeasured,0,
+act050_signflip_clients40_fedavg_s1,50,MNIST,1,persistent clients,signflip,FedAvg,40,8,20,50,[],,unmeasured,0,
+act050_signflip_clients40_defense_s1,50,MNIST,1,persistent clients,signflip,Tuned peer-trust,40,8,20,50,[],,unmeasured,0,
+act050_signflip_clients50_fedavg_s1,50,MNIST,1,persistent clients,signflip,FedAvg,50,10,20,50,[],,unmeasured,0,
+act050_signflip_clients50_defense_s1,50,MNIST,1,persistent clients,signflip,Tuned peer-trust,50,10,20,50,[],,unmeasured,0,
+act100_clean_clients00_fedavg_s1,100,MNIST,1,clean control,clean,FedAvg,0,0,20,0,[],Results_and_Graphs/mnist_persistent_activation_comparison/activation_100/clean_controls/mnist/clean/q0_rho0_s1_fedavg,fresh clean control complete,100,84.63999938964844
+act100_clean_clients00_defense_s1,100,MNIST,1,clean control,clean,Tuned peer-trust,0,0,20,0,[],Results_and_Graphs/mnist_persistent_activation_comparison/activation_100/clean_controls/mnist/clean/q0_rho0_s1_defense,fresh clean control complete,100,84.30999755859375
+act100_grover_clients05_fedavg_s1,100,MNIST,1,persistent clients,grover,FedAvg,5,1,20,100,[],,unmeasured,0,
+act100_grover_clients05_defense_s1,100,MNIST,1,persistent clients,grover,Tuned peer-trust,5,1,20,100,[],,unmeasured,0,
+act100_grover_clients10_fedavg_s1,100,MNIST,1,persistent clients,grover,FedAvg,10,2,20,100,[],,unmeasured,0,
+act100_grover_clients10_defense_s1,100,MNIST,1,persistent clients,grover,Tuned peer-trust,10,2,20,100,[],,unmeasured,0,
+act100_grover_clients20_fedavg_s1,100,MNIST,1,persistent clients,grover,FedAvg,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s1_fedavg,archived attack run complete,100,83.49000549316406
+act100_grover_clients20_defense_s1,100,MNIST,1,persistent clients,grover,Tuned peer-trust,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/grover/q0.2_rho1_s1_defense,archived attack run complete,100,91.36000061035156
+act100_grover_clients30_fedavg_s1,100,MNIST,1,persistent clients,grover,FedAvg,30,6,20,100,[],,unmeasured,0,
+act100_grover_clients30_defense_s1,100,MNIST,1,persistent clients,grover,Tuned peer-trust,30,6,20,100,[],,unmeasured,0,
+act100_grover_clients40_fedavg_s1,100,MNIST,1,persistent clients,grover,FedAvg,40,8,20,100,[],,unmeasured,0,
+act100_grover_clients40_defense_s1,100,MNIST,1,persistent clients,grover,Tuned peer-trust,40,8,20,100,[],,unmeasured,0,
+act100_grover_clients50_fedavg_s1,100,MNIST,1,persistent clients,grover,FedAvg,50,10,20,100,[],,unmeasured,0,
+act100_grover_clients50_defense_s1,100,MNIST,1,persistent clients,grover,Tuned peer-trust,50,10,20,100,[],,unmeasured,0,
+act100_noise_clients05_fedavg_s1,100,MNIST,1,persistent clients,noise,FedAvg,5,1,20,100,[],,unmeasured,0,
+act100_noise_clients05_defense_s1,100,MNIST,1,persistent clients,noise,Tuned peer-trust,5,1,20,100,[],,unmeasured,0,
+act100_noise_clients10_fedavg_s1,100,MNIST,1,persistent clients,noise,FedAvg,10,2,20,100,[],,unmeasured,0,
+act100_noise_clients10_defense_s1,100,MNIST,1,persistent clients,noise,Tuned peer-trust,10,2,20,100,[],,unmeasured,0,
+act100_noise_clients20_fedavg_s1,100,MNIST,1,persistent clients,noise,FedAvg,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s1_fedavg,archived attack run complete,100,79.69999694824219
+act100_noise_clients20_defense_s1,100,MNIST,1,persistent clients,noise,Tuned peer-trust,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho1_s1_defense,archived attack run complete,100,91.18999481201172
+act100_noise_clients30_fedavg_s1,100,MNIST,1,persistent clients,noise,FedAvg,30,6,20,100,[],,unmeasured,0,
+act100_noise_clients30_defense_s1,100,MNIST,1,persistent clients,noise,Tuned peer-trust,30,6,20,100,[],,unmeasured,0,
+act100_noise_clients40_fedavg_s1,100,MNIST,1,persistent clients,noise,FedAvg,40,8,20,100,[],,unmeasured,0,
+act100_noise_clients40_defense_s1,100,MNIST,1,persistent clients,noise,Tuned peer-trust,40,8,20,100,[],,unmeasured,0,
+act100_noise_clients50_fedavg_s1,100,MNIST,1,persistent clients,noise,FedAvg,50,10,20,100,[],,unmeasured,0,
+act100_noise_clients50_defense_s1,100,MNIST,1,persistent clients,noise,Tuned peer-trust,50,10,20,100,[],,unmeasured,0,
+act100_bitflip_clients05_fedavg_s1,100,MNIST,1,persistent clients,bitflip,FedAvg,5,1,20,100,[],,unmeasured,0,
+act100_bitflip_clients05_defense_s1,100,MNIST,1,persistent clients,bitflip,Tuned peer-trust,5,1,20,100,[],,unmeasured,0,
+act100_bitflip_clients10_fedavg_s1,100,MNIST,1,persistent clients,bitflip,FedAvg,10,2,20,100,[],,unmeasured,0,
+act100_bitflip_clients10_defense_s1,100,MNIST,1,persistent clients,bitflip,Tuned peer-trust,10,2,20,100,[],,unmeasured,0,
+act100_bitflip_clients20_fedavg_s1,100,MNIST,1,persistent clients,bitflip,FedAvg,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s1_fedavg,archived attack run complete,100,78.98999786376953
+act100_bitflip_clients20_defense_s1,100,MNIST,1,persistent clients,bitflip,Tuned peer-trust,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/bitflip/q0.2_rho1_s1_defense,archived attack run complete,100,91.48999786376953
+act100_bitflip_clients30_fedavg_s1,100,MNIST,1,persistent clients,bitflip,FedAvg,30,6,20,100,[],,unmeasured,0,
+act100_bitflip_clients30_defense_s1,100,MNIST,1,persistent clients,bitflip,Tuned peer-trust,30,6,20,100,[],,unmeasured,0,
+act100_bitflip_clients40_fedavg_s1,100,MNIST,1,persistent clients,bitflip,FedAvg,40,8,20,100,[],,unmeasured,0,
+act100_bitflip_clients40_defense_s1,100,MNIST,1,persistent clients,bitflip,Tuned peer-trust,40,8,20,100,[],,unmeasured,0,
+act100_bitflip_clients50_fedavg_s1,100,MNIST,1,persistent clients,bitflip,FedAvg,50,10,20,100,[],,unmeasured,0,
+act100_bitflip_clients50_defense_s1,100,MNIST,1,persistent clients,bitflip,Tuned peer-trust,50,10,20,100,[],,unmeasured,0,
+act100_signflip_clients05_fedavg_s1,100,MNIST,1,persistent clients,signflip,FedAvg,5,1,20,100,[],,unmeasured,0,
+act100_signflip_clients05_defense_s1,100,MNIST,1,persistent clients,signflip,Tuned peer-trust,5,1,20,100,[],,unmeasured,0,
+act100_signflip_clients10_fedavg_s1,100,MNIST,1,persistent clients,signflip,FedAvg,10,2,20,100,[],,unmeasured,0,
+act100_signflip_clients10_defense_s1,100,MNIST,1,persistent clients,signflip,Tuned peer-trust,10,2,20,100,[],,unmeasured,0,
+act100_signflip_clients20_fedavg_s1,100,MNIST,1,persistent clients,signflip,FedAvg,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s1_fedavg,archived attack run complete,100,81.29000091552734
+act100_signflip_clients20_defense_s1,100,MNIST,1,persistent clients,signflip,Tuned peer-trust,20,4,20,100,"[3, 6, 10, 16]",Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho1_s1_defense,archived attack run complete,100,91.75999450683594
+act100_signflip_clients30_fedavg_s1,100,MNIST,1,persistent clients,signflip,FedAvg,30,6,20,100,[],,unmeasured,0,
+act100_signflip_clients30_defense_s1,100,MNIST,1,persistent clients,signflip,Tuned peer-trust,30,6,20,100,[],,unmeasured,0,
+act100_signflip_clients40_fedavg_s1,100,MNIST,1,persistent clients,signflip,FedAvg,40,8,20,100,[],,unmeasured,0,
+act100_signflip_clients40_defense_s1,100,MNIST,1,persistent clients,signflip,Tuned peer-trust,40,8,20,100,[],,unmeasured,0,
+act100_signflip_clients50_fedavg_s1,100,MNIST,1,persistent clients,signflip,FedAvg,50,10,20,100,[],,unmeasured,0,
+act100_signflip_clients50_defense_s1,100,MNIST,1,persistent clients,signflip,Tuned peer-trust,50,10,20,100,[],,unmeasured,0,

@@ -1,0 +1,51 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_workers": 6,
+  "cuda_workers": 0,
+  "threads_per_worker": 1,
+  "physical_cores_available": 6,
+  "cuda_build": "12.6",
+  "gpu": "NVIDIA RTX 4500 Ada Generation",
+  "mode": "cpu",
+  "planned_jobs": [
+    [
+      "grover",
+      0.0,
+      0.9,
+      6
+    ],
+    [
+      "grover",
+      0.0,
+      0.9,
+      7
+    ],
+    [
+      "grover",
+      0.2,
+      0.9,
+      6
+    ],
+    [
+      "grover",
+      0.2,
+      0.9,
+      7
+    ],
+    [
+      "grover",
+      0.5,
+      0.9,
+      6
+    ],
+    [
+      "grover",
+      0.5,
+      0.9,
+      7
+    ]
+  ],
+  "arms": [
+    "defense"
+  ]
+}

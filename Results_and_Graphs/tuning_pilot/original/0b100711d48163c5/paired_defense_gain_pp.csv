@@ -1,0 +1,4 @@
+attack,q,rho,expected,complete,n,mean,std,ci95_halfwidth,runtime_overhead_pct_n,runtime_overhead_pct_mean,runtime_overhead_pct_std,runtime_overhead_pct_ci95_halfwidth
+grover,0.0,0.9,2,False,0,,,,0,,,
+grover,0.2,0.9,2,False,0,,,,0,,,
+grover,0.5,0.9,2,False,0,,,,0,,,

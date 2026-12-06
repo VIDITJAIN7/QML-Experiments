@@ -1,0 +1,15 @@
+{
+  "dataset": "mnist",
+  "attack": "grover",
+  "q": 0.1,
+  "rho": 0.9,
+  "seed": 5,
+  "arm": "fedavg",
+  "persistent_ids": [
+    2,
+    5
+  ],
+  "training_examples": 60000,
+  "validation_examples": 0,
+  "device": "cpu"
+}

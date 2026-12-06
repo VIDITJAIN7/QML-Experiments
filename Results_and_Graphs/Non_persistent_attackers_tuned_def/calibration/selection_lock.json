@@ -1,0 +1,29 @@
+{
+  "trust_power": 0.75,
+  "selection": {
+    "0.5": {
+      "accuracy_pct": 93.28991352372647,
+      "macro_precision_pct": 93.3720866771875
+    },
+    "0.75": {
+      "accuracy_pct": 93.29354698059734,
+      "macro_precision_pct": 93.37248120453664
+    },
+    "1.0": {
+      "accuracy_pct": 93.28718843107332,
+      "macro_precision_pct": 93.36601283961421
+    },
+    "1.25": {
+      "accuracy_pct": 93.28537170263789,
+      "macro_precision_pct": 93.36069197731838
+    },
+    "1.5": {
+      "accuracy_pct": 93.27719642467844,
+      "macro_precision_pct": 93.34915359868786
+    },
+    "2.0": {
+      "accuracy_pct": 93.29354698059734,
+      "macro_precision_pct": 93.36168366044242
+    }
+  }
+}

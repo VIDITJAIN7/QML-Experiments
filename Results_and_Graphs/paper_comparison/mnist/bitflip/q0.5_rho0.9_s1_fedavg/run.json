@@ -1,0 +1,23 @@
+{
+  "dataset": "mnist",
+  "attack": "bitflip",
+  "q": 0.5,
+  "rho": 0.9,
+  "seed": 1,
+  "arm": "fedavg",
+  "persistent_ids": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    10,
+    14,
+    16,
+    17
+  ],
+  "training_examples": 60000,
+  "validation_examples": 0,
+  "device": "cpu"
+}

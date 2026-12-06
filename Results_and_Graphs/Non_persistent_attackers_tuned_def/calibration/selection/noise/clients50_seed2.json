@@ -1,0 +1,62 @@
+[
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 50,
+    "seed": 2,
+    "fold": "selection",
+    "trust_power": 0.5,
+    "validation_images": 1529,
+    "accuracy_pct": 89.86265533028123,
+    "macro_precision_pct": 90.24642311700669
+  },
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 50,
+    "seed": 2,
+    "fold": "selection",
+    "trust_power": 0.75,
+    "validation_images": 1529,
+    "accuracy_pct": 89.99345977763244,
+    "macro_precision_pct": 90.35532158471916
+  },
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 50,
+    "seed": 2,
+    "fold": "selection",
+    "trust_power": 1.0,
+    "validation_images": 1529,
+    "accuracy_pct": 89.92805755395683,
+    "macro_precision_pct": 90.29526491459151
+  },
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 50,
+    "seed": 2,
+    "fold": "selection",
+    "trust_power": 1.25,
+    "validation_images": 1529,
+    "accuracy_pct": 89.92805755395683,
+    "macro_precision_pct": 90.29526491459151
+  },
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 50,
+    "seed": 2,
+    "fold": "selection",
+    "trust_power": 1.5,
+    "validation_images": 1529,
+    "accuracy_pct": 89.86265533028123,
+    "macro_precision_pct": 90.24413324104606
+  },
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 50,
+    "seed": 2,
+    "fold": "selection",
+    "trust_power": 2.0,
+    "validation_images": 1529,
+    "accuracy_pct": 90.12426422498365,
+    "macro_precision_pct": 90.48285276501835
+  }
+]

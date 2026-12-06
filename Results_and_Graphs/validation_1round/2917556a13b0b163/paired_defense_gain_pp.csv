@@ -1,0 +1,5 @@
+attack,q,rho,expected,complete,n,mean,std,ci95_halfwidth,runtime_overhead_pct_n,runtime_overhead_pct_mean,runtime_overhead_pct_std,runtime_overhead_pct_ci95_halfwidth
+bitflip,0.2,0.9,1,True,1,0.0,,,1,6.171919632438527,,
+grover,0.2,0.9,1,True,1,0.0,,,1,-0.09670095051350636,,
+noise,0.2,0.9,1,True,1,0.0,,,1,3.8616482154399945,,
+signflip,0.2,0.9,1,True,1,0.0,,,1,0.6098184153991548,,

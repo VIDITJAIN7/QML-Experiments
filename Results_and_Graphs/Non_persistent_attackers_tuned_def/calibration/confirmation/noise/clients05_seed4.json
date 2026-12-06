@@ -1,0 +1,22 @@
+[
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 5,
+    "seed": 4,
+    "fold": "confirmation",
+    "trust_power": 1.0,
+    "validation_images": 1433,
+    "accuracy_pct": 92.04466154919749,
+    "macro_precision_pct": 92.2728522652014
+  },
+  {
+    "archive_family": "noise",
+    "archive_client_pct": 5,
+    "seed": 4,
+    "fold": "confirmation",
+    "trust_power": 0.75,
+    "validation_images": 1433,
+    "accuracy_pct": 92.11444521981856,
+    "macro_precision_pct": 92.3420024930542
+  }
+]

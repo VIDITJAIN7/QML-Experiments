@@ -1,0 +1,13 @@
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 8 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+2026-12-05T12:40:58.999618+00:00 Clean control complete 1 fedavg
+2026-12-05T12:41:19.067794+00:00 Clean control complete 1 defense
+2026-12-05T12:41:46.880550+00:00 Clean control complete 2 fedavg
+2026-12-05T12:41:53.114499+00:00 Clean control complete 5 defense
+2026-12-05T12:42:04.671652+00:00 Clean control complete 3 defense
+2026-12-05T12:42:06.809717+00:00 Clean control complete 4 fedavg
+2026-12-05T12:42:10.902838+00:00 Clean control complete 2 defense
+2026-12-05T12:42:14.973044+00:00 Clean control complete 3 fedavg
+2026-12-05T12:42:17.190203+00:00 Clean control complete 4 defense
+2026-12-05T12:42:18.760385+00:00 Clean control complete 5 fedavg
+2026-12-05T12:42:21.795016+00:00 Finished {"name": "Non_persistent_attackers_tuned_def", "stage": "fresh clean controls and archive scores complete", "plots": 12, "averaging": "arithmetic mean over seeds 1\u20135 for every plotted point", "new_clean_runs_complete": 10, "historical_fedavg_seed_runs": 160, "historical_prior_defence_seed_runs": 160, "newly_trained_attacked_seed_runs": 0, "selected_trust_power": 0.75, "fresh_series": "Clean only. Prior defensive attack references retain their original weights.", "archived_attacker_identities": "fixed within each seed and trajectory"}

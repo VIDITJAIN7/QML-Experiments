@@ -1,0 +1,22 @@
+[
+  {
+    "archive_family": "bitflip",
+    "archive_client_pct": 50,
+    "seed": 5,
+    "fold": "confirmation",
+    "trust_power": 1.0,
+    "validation_images": 1433,
+    "accuracy_pct": 82.55408234473133,
+    "macro_precision_pct": 82.67461723677322
+  },
+  {
+    "archive_family": "bitflip",
+    "archive_client_pct": 50,
+    "seed": 5,
+    "fold": "confirmation",
+    "trust_power": 0.75,
+    "validation_images": 1433,
+    "accuracy_pct": 82.55408234473133,
+    "macro_precision_pct": 82.66953710110431
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "round": 100,
+  "accuracy": 94.76000213623047,
+  "eligible_clients": [
+    2,
+    7,
+    8,
+    16
+  ],
+  "activated_clients": [
+    2
+  ],
+  "affected_coordinates": 3010,
+  "rejected": 0
+}

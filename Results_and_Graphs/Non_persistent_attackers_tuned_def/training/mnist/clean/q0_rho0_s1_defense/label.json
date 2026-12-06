@@ -1,0 +1,9 @@
+{
+  "experiment": "Non_persistent_attackers_tuned_def",
+  "seed": 1,
+  "arm": "defense",
+  "role": "fresh clean baseline",
+  "malicious_clients": 0,
+  "run_hash": "620559fab96fbf17b575510b12e98da843d876b8aba85eed77559605deb6b4ad",
+  "trust_power": 0.75
+}

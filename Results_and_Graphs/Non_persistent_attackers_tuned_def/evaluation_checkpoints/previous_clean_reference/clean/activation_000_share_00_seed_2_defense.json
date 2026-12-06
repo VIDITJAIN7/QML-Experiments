@@ -1,0 +1,17 @@
+{
+  "inputs": "27628159e0de9a4bb35f61bb06df56efcfdd460c2568c1e5706768602f4eac53",
+  "checksum": "fa6f09456c1f0ba45877b6c4e6571bdc3bf08554914d49b0839c3b0d1e01402d",
+  "labels": {
+    "source_directory": "Results_and_Graphs/mnist_communication_faults/peer_trust/pct000_s2",
+    "source_role": "previous clean reference",
+    "family": "clean",
+    "activation_pct": 0,
+    "malicious_client_pct": 0,
+    "seed": 2,
+    "method": "defense"
+  },
+  "metrics": {
+    "accuracy_pct": 94.18,
+    "macro_precision_pct": 94.0776980245659
+  }
+}

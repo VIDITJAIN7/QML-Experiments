@@ -1,0 +1,17 @@
+{
+  "inputs": "985c1d7bdee020baeae0ac56b272d521d6f55e2b1c555ea6cadc46269c9848fa",
+  "checksum": "e51163ec159eae2f2579418234c9025572e5d9ccd7cfa1790741823330633efe",
+  "labels": {
+    "source_directory": "Results_and_Graphs/Non_persistent_attackers_tuned_def/reruns/20261205T170922Z/training/mnist/clean/q0_rho0_s3_defense",
+    "source_role": "fresh clean control",
+    "family": "clean",
+    "activation_pct": 0,
+    "malicious_client_pct": 0,
+    "seed": 3,
+    "method": "defense"
+  },
+  "metrics": {
+    "accuracy_pct": 91.57,
+    "macro_precision_pct": 91.60646598687329
+  }
+}

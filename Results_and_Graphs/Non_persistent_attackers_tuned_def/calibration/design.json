@@ -1,0 +1,28 @@
+{
+  "experiment": "Non_persistent_attackers_tuned_def",
+  "archive": "Results_and_Graphs/peer_trust_tuned/0eba996ffbfe3237",
+  "archive_protocol": "0eba996ffbfe3237a6e1328034839f990577396d00c07c1b56c0f913ff154e8e",
+  "source_sha256": "f60e1604b7626f9f53d41df7a3067932a80c9d62344c6d64e8c0d010c2ff7c04",
+  "activation_pct": 90,
+  "seed_selection": [
+    1,
+    2,
+    3
+  ],
+  "seed_confirmation": [
+    4,
+    5
+  ],
+  "candidate_powers": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "method": "One additional honest local epoch from each recorded round-100 checkpoint; fresh AdamW moments; restored final trust and credibility. No malicious updates in the recovery step.",
+  "validation": "Disjoint peer-review, selection and confirmation folds of the original client validation images. These images were available for validation during the original run. Official test images excluded from tuning.",
+  "precision": "Mean across all ten digit classes, assigning zero precision to a class with zero predictions.",
+  "decision": "Maximize the smaller of the two mean selection-fold improvements over the incumbent, then the mean improvement, then prefer the power nearest the incumbent. Fixed non-incumbent challenger; report unconfirmed changes explicitly."
+}

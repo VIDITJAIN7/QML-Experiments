@@ -1,0 +1,22 @@
+[
+  {
+    "archive_family": "signflip",
+    "archive_client_pct": 30,
+    "seed": 4,
+    "fold": "confirmation",
+    "trust_power": 1.0,
+    "validation_images": 1433,
+    "accuracy_pct": 92.53314724354502,
+    "macro_precision_pct": 92.93645317594692
+  },
+  {
+    "archive_family": "signflip",
+    "archive_client_pct": 30,
+    "seed": 4,
+    "fold": "confirmation",
+    "trust_power": 0.75,
+    "validation_images": 1433,
+    "accuracy_pct": 92.60293091416608,
+    "macro_precision_pct": 93.03026182063269
+  }
+]

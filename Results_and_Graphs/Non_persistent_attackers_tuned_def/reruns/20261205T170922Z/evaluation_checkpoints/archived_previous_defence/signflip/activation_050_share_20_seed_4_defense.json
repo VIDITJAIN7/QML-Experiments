@@ -1,0 +1,17 @@
+{
+  "inputs": "dceb3963d9beb4d73a288fc4eb4ae47b24af8a2dacf3e7dbf85948fb3770ca2e",
+  "checksum": "ad9e6fb9870e871b77e541334727976bd9281d1afe704bdf8973bee44598bbe0",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/signflip/q0.2_rho0.5_s4_defense",
+    "source_role": "archived previous defence",
+    "family": "signflip",
+    "activation_pct": 50,
+    "malicious_client_pct": 20,
+    "seed": 4,
+    "method": "defense"
+  },
+  "metrics": {
+    "accuracy_pct": 93.36,
+    "macro_precision_pct": 93.5263304178628
+  }
+}

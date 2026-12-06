@@ -1,0 +1,40 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_workers": 4,
+  "cuda_workers": 0,
+  "threads_per_worker": 4,
+  "physical_cores_available": 96,
+  "cuda_build": null,
+  "gpu": null,
+  "mode": "cpu",
+  "planned_jobs": [
+    [
+      "grover",
+      0.2,
+      0.9,
+      1
+    ],
+    [
+      "noise",
+      0.2,
+      0.9,
+      1
+    ],
+    [
+      "bitflip",
+      0.2,
+      0.9,
+      1
+    ],
+    [
+      "signflip",
+      0.2,
+      0.9,
+      1
+    ]
+  ],
+  "arms": [
+    "fedavg",
+    "defense"
+  ]
+}

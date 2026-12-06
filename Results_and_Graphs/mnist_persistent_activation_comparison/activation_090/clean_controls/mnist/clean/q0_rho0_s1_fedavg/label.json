@@ -1,0 +1,9 @@
+{
+  "experiment_activation_pct": 90,
+  "arm": "FedAvg",
+  "control": "clean",
+  "malicious_clients": 0,
+  "seed": 1,
+  "rounds": 100,
+  "dataset": "MNIST"
+}

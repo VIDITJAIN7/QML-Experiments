@@ -1,0 +1,62 @@
+[
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 30,
+    "seed": 3,
+    "fold": "selection",
+    "trust_power": 0.5,
+    "validation_images": 1529,
+    "accuracy_pct": 94.31000654022236,
+    "macro_precision_pct": 94.28857237972842
+  },
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 30,
+    "seed": 3,
+    "fold": "selection",
+    "trust_power": 0.75,
+    "validation_images": 1529,
+    "accuracy_pct": 94.31000654022236,
+    "macro_precision_pct": 94.28857237972842
+  },
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 30,
+    "seed": 3,
+    "fold": "selection",
+    "trust_power": 1.0,
+    "validation_images": 1529,
+    "accuracy_pct": 94.37540876389797,
+    "macro_precision_pct": 94.3521157158816
+  },
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 30,
+    "seed": 3,
+    "fold": "selection",
+    "trust_power": 1.25,
+    "validation_images": 1529,
+    "accuracy_pct": 94.37540876389797,
+    "macro_precision_pct": 94.34264275104974
+  },
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 30,
+    "seed": 3,
+    "fold": "selection",
+    "trust_power": 1.5,
+    "validation_images": 1529,
+    "accuracy_pct": 94.37540876389797,
+    "macro_precision_pct": 94.34264275104974
+  },
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 30,
+    "seed": 3,
+    "fold": "selection",
+    "trust_power": 2.0,
+    "validation_images": 1529,
+    "accuracy_pct": 94.37540876389797,
+    "macro_precision_pct": 94.34264275104974
+  }
+]

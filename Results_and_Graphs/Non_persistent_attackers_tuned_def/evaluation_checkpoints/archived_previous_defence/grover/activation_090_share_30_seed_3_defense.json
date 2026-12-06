@@ -1,0 +1,17 @@
+{
+  "inputs": "0dff7366c1c930e1e74c2c3430dca33c6d729ffe18cb696b2fe2ef23fa62dd1b",
+  "checksum": "d015ee8677f7f9dabc543cd85a04f0ef1a3dfc00b882c27e67ffb9b571326fc4",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/grover/q0.3_rho0.9_s3_defense",
+    "source_role": "archived previous defence",
+    "family": "grover",
+    "activation_pct": 90,
+    "malicious_client_pct": 30,
+    "seed": 3,
+    "method": "defense"
+  },
+  "metrics": {
+    "accuracy_pct": 85.52,
+    "macro_precision_pct": 85.74230913837677
+  }
+}

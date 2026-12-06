@@ -1,0 +1,22 @@
+[
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 50,
+    "seed": 5,
+    "fold": "confirmation",
+    "trust_power": 1.0,
+    "validation_images": 1433,
+    "accuracy_pct": 83.4612700628053,
+    "macro_precision_pct": 83.55344715016373
+  },
+  {
+    "archive_family": "grover",
+    "archive_client_pct": 50,
+    "seed": 5,
+    "fold": "confirmation",
+    "trust_power": 0.75,
+    "validation_images": 1433,
+    "accuracy_pct": 83.4612700628053,
+    "macro_precision_pct": 83.5361061920526
+  }
+]

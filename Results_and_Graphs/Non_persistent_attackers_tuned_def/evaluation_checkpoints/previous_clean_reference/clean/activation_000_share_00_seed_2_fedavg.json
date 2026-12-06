@@ -1,0 +1,17 @@
+{
+  "inputs": "0eb988b8d1c283811dbfde61610398679e6f142baf99234a1a55175ce9434902",
+  "checksum": "90043491d2588a77e1f18f7a8a7d455d6c29f4189be967d5f26a2252ca7b2edc",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/clean/q0_rho0_s2_fedavg",
+    "source_role": "previous clean reference",
+    "family": "clean",
+    "activation_pct": 0,
+    "malicious_client_pct": 0,
+    "seed": 2,
+    "method": "fedavg"
+  },
+  "metrics": {
+    "accuracy_pct": 94.91,
+    "macro_precision_pct": 94.84842624158804
+  }
+}

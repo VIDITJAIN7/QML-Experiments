@@ -1,0 +1,17 @@
+{
+  "inputs": "fe554ad68d24448e998b25dbe31dc2a1a33a6e720e1b71827e2199e2ccac10df",
+  "checksum": "c8a77a515467f52b7ecc109768717900bc84e40f1a5032a7887d42a59a305ad3",
+  "labels": {
+    "source_directory": "Results_and_Graphs/paper_comparison/mnist/noise/q0.2_rho0.5_s3_fedavg",
+    "source_role": "archived unchanged FedAvg",
+    "family": "noise",
+    "activation_pct": 50,
+    "malicious_client_pct": 20,
+    "seed": 3,
+    "method": "fedavg"
+  },
+  "metrics": {
+    "accuracy_pct": 89.24,
+    "macro_precision_pct": 89.67573374565164
+  }
+}
