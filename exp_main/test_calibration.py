@@ -23,6 +23,14 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(detector.cfg["trust_power"], .75)
         self.assertEqual(benchmark.OUT, Path(benchmark.__file__).resolve().parent / "results")
 
+    def test_consistency_defaults_match_mnist_calibration(self):
+        expected = json.loads(benchmark.core.MNIST_PROTOCOL.read_text())["defence"]
+        args = vars(benchmark.core.parse_args([]))
+        self.assertEqual({key: args[key] for key in expected}, expected)
+        override = benchmark.core.parse_args(["--trust-power", "0.9"])
+        self.assertEqual(override.trust_power, 0.9)
+        self.assertEqual(override.initial_trust, expected["initial_trust"])
+
     def test_archived_completion_is_separate_from_local_output(self):
         cfg = benchmark.load_config("mnist")
         job = ("clean", 0., 0., 1, "defense")

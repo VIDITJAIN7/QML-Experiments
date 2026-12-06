@@ -15,7 +15,7 @@ New run files, tables and graphs go under [results/](results/), relative to this
 
 `experiment_common.py` uses its sibling copies of `peer_trust_defense.py`, `clean_readout.py` and `plot_consistency_rounds.py`. The former supplies the peer-trust implementation. The latter two support the analytic readout and round-accuracy reports, respectively.
 
-The pinned CULT source remains a separate checkout, and the Python packages are installed in the project environment. See the [runtime dependency resolution](experiment_common.py#L248) and the [environment setup](../Experiments/mnist_trust_grid/README.md). The 0.75 exponent applies to MNIST through `paper_comparison.load_config("mnist")`. The generic consistency argument defaults are listed separately in `experiment_common.py`.
+The pinned CULT source remains a separate checkout, and the Python packages are installed in the project environment. See the [runtime dependency resolution](experiment_common.py#L248) and the [environment setup](../Experiments/mnist_trust_grid/README.md). The MNIST paper benchmark and the consistency CLI defaults both read the published defense values from `calibration/mnist/protocol.json`. Explicit consistency CLI options can override those defaults.
 
 ## Paired MNIST clean baselines
 

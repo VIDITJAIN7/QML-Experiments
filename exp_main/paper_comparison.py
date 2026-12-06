@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = core.RESULTS_ROOT
 HISTORICAL_RESULTS = ROOT / "Results_and_Graphs/paper_comparison"
 CALIBRATION = Path(__file__).resolve().parent / "calibration"
-MNIST_STUDY = CALIBRATION / "mnist"
+MNIST_STUDY = core.MNIST_PROTOCOL.parent
 TUNED = CALIBRATION / "parent_protocol.json"
 ATTACKS = core.ATTACKS
 QS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5)
@@ -37,7 +37,7 @@ def load_config(dataset):
         return parent
     if dataset != "mnist":
         raise ValueError(f"Unknown dataset: {dataset}")
-    protocol = json.loads((MNIST_STUDY / "protocol.json").read_text())
+    protocol = json.loads(core.MNIST_PROTOCOL.read_text())
     selected = json.loads((MNIST_STUDY / protocol["calibration"]).read_text())
     identity = core.digest({k: v for k, v in protocol.items() if k != "run_hash"})
     if (identity != protocol["run_hash"] or protocol["dataset"] != "MNIST"

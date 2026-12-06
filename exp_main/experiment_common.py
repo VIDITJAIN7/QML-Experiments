@@ -69,7 +69,7 @@ PROPOSED HYBRID (adaptation; not an exact reproduction of either source paper):
    their votes can approve low-trust models. Peer-verified harmful reviewers are
    blocked for the current round. Cluster size is never proof of cleanliness.
 7. Immediately harmful or sufficiently low-trust updates receive zero weight.
-   Others receive trust raised to --trust-power (default 2) times a bounded
+   Others receive trust raised to --trust-power (MNIST default 0.75) times a bounded
    geometry factor. Norm clipping limits
    oversized updates. Zero accepted weight retains the previous global model.
    Low-trust clients are rechecked and can regain trust after favorable evidence.
@@ -165,6 +165,7 @@ from peer_trust_defense import (
 )
 
 RESULTS_ROOT = Path(__file__).resolve().parent / "results"
+MNIST_PROTOCOL = Path(__file__).resolve().parent / "calibration/mnist/protocol.json"
 VERSION = "peer-trust-mnist-v3-modular"
 UPSTREAM_COMMIT = "30570586cfe2cc0984434da6cb1ec6a9483d86c5"
 Q_VALUES = (0.0, .05, .1, .2, .3, .4, .5)
@@ -1211,29 +1212,29 @@ def parse_args(argv=None):
     p.add_argument("--eval-every", type=int, default=1)
     p.add_argument("--split-seed", type=int, default=1)
     p.add_argument("--local-val-fraction", type=float, default=.1)
-    p.add_argument("--validation-samples", type=int, default=128)
-    p.add_argument("--min-class-samples", type=int, default=2)
-    p.add_argument("--committee-size", type=int, default=6)
-    p.add_argument("--reviewers-per-model", type=int, default=3)
-    p.add_argument("--bootstrap-rounds", type=int, default=3)
-    p.add_argument("--initial-trust", type=float, default=.5)
-    p.add_argument("--trust-rise", type=float, default=.1)
-    p.add_argument("--trust-fall", type=float, default=.4)
-    p.add_argument("--trust-stop", type=float, default=.2)
-    p.add_argument("--trust-review", type=float, default=.6)
-    p.add_argument("--trust-high", type=float, default=.7)
-    p.add_argument("--trust-power", type=float, default=2.)
-    p.add_argument("--harm-reject", type=float, default=.2)
-    p.add_argument("--loss-scale", type=float, default=.1)
-    p.add_argument("--class-loss-scale", type=float, default=.25)
-    p.add_argument("--accuracy-scale", type=float, default=.1)
-    p.add_argument("--audit-fraction", type=float, default=.2)
-    p.add_argument("--dbscan-eps", type=float, default=0., help="0: adaptive k-neighbor-distance radius.")
-    p.add_argument("--dbscan-min-samples", type=int, default=3)
-    p.add_argument("--dbscan-eps-factor", type=float, default=1.25)
-    p.add_argument("--cluster-margin", type=float, default=.01)
-    p.add_argument("--clip-multiplier", type=float, default=1.5)
-    p.add_argument("--report-policy", choices=["honest", "collude"], default="honest")
+    p.add_argument("--validation-samples", type=int)
+    p.add_argument("--min-class-samples", type=int)
+    p.add_argument("--committee-size", type=int)
+    p.add_argument("--reviewers-per-model", type=int)
+    p.add_argument("--bootstrap-rounds", type=int)
+    p.add_argument("--initial-trust", type=float)
+    p.add_argument("--trust-rise", type=float)
+    p.add_argument("--trust-fall", type=float)
+    p.add_argument("--trust-stop", type=float)
+    p.add_argument("--trust-review", type=float)
+    p.add_argument("--trust-high", type=float)
+    p.add_argument("--trust-power", type=float)
+    p.add_argument("--harm-reject", type=float)
+    p.add_argument("--loss-scale", type=float)
+    p.add_argument("--class-loss-scale", type=float)
+    p.add_argument("--accuracy-scale", type=float)
+    p.add_argument("--audit-fraction", type=float)
+    p.add_argument("--dbscan-eps", type=float, help="0: adaptive k-neighbor-distance radius.")
+    p.add_argument("--dbscan-min-samples", type=int)
+    p.add_argument("--dbscan-eps-factor", type=float)
+    p.add_argument("--cluster-margin", type=float)
+    p.add_argument("--clip-multiplier", type=float)
+    p.add_argument("--report-policy", choices=["honest", "collude"])
     p.add_argument("--attack-weight-mode", choices=["source", "shared"], default="source")
     p.add_argument("--clean-backend", choices=["pennylane", "analytic"], default="pennylane",
                    help="Evaluate the clean RX/CNOT circuit with PennyLane or batched phase differences.")
@@ -1248,6 +1249,7 @@ def parse_args(argv=None):
     p.add_argument("--summary-only", action="store_true")
     p.add_argument("--round-accuracy-plots", action="store_true",
                    help="Generate the four round-by-round clean-baseline figures for the full paper sweep.")
+    p.set_defaults(**json.loads(MNIST_PROTOCOL.read_text())["defence"])
     return p.parse_args(argv)
 
 
