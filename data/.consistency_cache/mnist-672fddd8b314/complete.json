@@ -1,0 +1,9 @@
+{
+  "sizes": {
+    "train_x.npy": 245760128,
+    "train_y.npy": 480128,
+    "test_x.npy": 40960128,
+    "test_y.npy": 80128
+  },
+  "transform": "PIL Resize32, ToTensor, Normalize(.1307,.3081)"
+}
