@@ -63,6 +63,11 @@ def protocol():
     return p
 
 
+def calibrated_config(p):
+    """Apply the named MNIST calibration to its published parent settings."""
+    return dict(tuning.read_json(paper.TUNED), **p["defence"], protocol_hash=p["run_hash"])
+
+
 def verify_reference():
     """Only the scientifically compatible full-data FedAvg archive is eligible."""
     legacy = tuning.read_json(tuning.ARCHIVE / "protocol.json")
@@ -128,6 +133,17 @@ def sources(output, supplied):
         roots.append((root / "training", True))
     roots.append((tuning.ARCHIVE, False))
     return roots
+
+
+def measured_record(roots, run):
+    for root, labelled in roots:
+        if not labelled and run.arm != "fedavg":
+            continue
+        path = root / run.relative_path
+        if (path / "complete.json").is_file():
+            curve, device = read_curve(path, run, labelled)
+            return path, labelled, curve, device
+    return None
 
 
 def aggregate(curves):
@@ -201,16 +217,12 @@ def report(output, records):
     index, groups = [], defaultdict(dict)
     for run in grid():
         row = dict(**asdict(run), status="missing", device="", source_role="", source="")
-        for root, labelled in roots:
-            if not labelled and run.arm != "fedavg":
-                continue
-            path = root / run.relative_path
-            if (path / "complete.json").is_file():
-                curve, device = read_curve(path, run, labelled)
-                groups[run.group][run.seed] = curve
-                role = "labelled study" if labelled else "archived FedAvg"
-                row.update(status="complete", device=device, source_role=role, source=str(path.resolve()))
-                break
+        record = measured_record(roots, run)
+        if record is not None:
+            path, labelled, curve, device = record
+            groups[run.group][run.seed] = curve
+            role = "labelled study" if labelled else "archived FedAvg"
+            row.update(status="complete", device=device, source_role=role, source=str(path.resolve()))
         index.append(row)
     series = {k: result for k, curves in groups.items()
               if (result := aggregate(curves)) is not None}

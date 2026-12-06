@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import controls
+import manual
 import study
 
 
@@ -33,6 +34,38 @@ class GridTests(unittest.TestCase):
         self.assertEqual(study.protocol()["defence"]["trust_power"], .75)
         self.assertEqual(controls.choose_devices(range(1, 6), 1, True), dict.fromkeys("12345", "cuda:0"))
         self.assertEqual(controls.choose_devices(range(1, 6), 3, False), dict.fromkeys("12345", "cpu"))
+
+    def test_manual_selection_filters_measured_cases_and_reuses_calibration(self):
+        done = study.Run("grover", 5, 50, "fedavg", 1)
+        missing = study.Run("grover", 5, 50, "defense", 1)
+        p = study.protocol()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(study, "grid", return_value=[done, missing]), \
+                 patch.object(study, "sources", return_value=[]), \
+                 patch.object(study, "measured_record", side_effect=[object(), None]), \
+                 patch("builtins.input", side_effect=["Grover", "5", "50", "OFF", "ON", "1"]):
+                saved = manual.prepare_one(root, [])
+            spec = json.loads(saved.read_text())
+            self.assertEqual(spec["condition"], study.asdict(missing))
+            self.assertEqual(spec["defense_parameters"], p["defence"])
+            self.assertEqual(spec["protocol_hash"], study.PROTOCOL_HASH)
+            self.assertEqual(spec["measurement_status"], "planned")
+            self.assertFalse(list(root.rglob("complete.json")))
+            self.assertIsNone(manual.settings(done, p)["defense_parameters"])
+
+    def test_all_measured_or_cancelled_leaves_no_selection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(study, "sources", return_value=[]), \
+                 patch.object(study, "measured_record", return_value=object()), \
+                 patch("builtins.input", side_effect=AssertionError("unexpected prompt")):
+                self.assertIsNone(manual.prepare_one(root, []))
+            with patch.object(study, "sources", return_value=[]), \
+                 patch.object(study, "measured_record", return_value=None), \
+                 patch("builtins.input", return_value="q"):
+                self.assertIsNone(manual.prepare_one(root, []))
+            self.assertFalse(list(root.iterdir()))
 
     def test_older_defense_is_excluded(self):
         with tempfile.TemporaryDirectory() as tmp:

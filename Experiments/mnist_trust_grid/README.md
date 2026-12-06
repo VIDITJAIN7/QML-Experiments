@@ -17,6 +17,18 @@ This directory plans the 730-trajectory study, trains the 10 clean controls on L
 
 Four families × 36 attack configurations × five seeds produces 720 trajectories. The two shared clean baselines add 10. The published ON/OFF comparison includes the difference in training-set size shown above. The calibrated trust exponent is **0.75**. The base protocol and the 5 December rerun both record that selection. The report validates the protocol hash and excludes archived defended measurements from the earlier 1.0 calibration.
 
+## Select a remaining setting manually
+
+From the repository root, run this command in a terminal.
+
+```bash
+python Experiments/mnist_trust_grid/manual.py
+```
+
+Choose the circuit family, malicious-client percentage, activation percentage, defense ON/OFF, and one of the five paired seeds. At each prompt the menu shows the choices with outstanding measurements for the preceding selections. It uses the same record validation and source precedence as the report. Supply `--records DIR` to include additional completed measurements. A sparse checkout can show more outstanding settings than a checkout with all result files.
+
+The command writes one `settings.json` under `Results_and_Graphs/mnist_trust_grid/manual_settings/`. ON includes the complete calibrated peer-trust parameters with `trust_power = 0.75`. OFF selects full-data FedAvg. The file documents a planned trajectory. This command does not launch client training or produce accuracy measurements. The selection remains available until a compatible measured record exists. Type `q` to exit any prompt.
+
 ## Plan and report
 
 Run from the repository root with Python 3.10+ and the repository checkout. Only NumPy and Matplotlib are needed for reporting. A standalone report environment can be set up with the following commands.

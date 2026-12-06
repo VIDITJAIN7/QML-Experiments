@@ -59,7 +59,7 @@ def train(output, run, device, cores):
             if budget < GIB:
                 raise RuntimeError("Insufficient GPU memory for a worker and the 5 GiB reserve")
             core.torch.cuda.set_per_process_memory_fraction(budget / total, 0)
-        config = dict(tuning.read_json(paper.TUNED), **p["defence"], protocol_hash=p["run_hash"])
+        config = study.calibrated_config(p)
         label = dict(run_hash=p["run_hash"], arm=run.arm, seed=run.seed, malicious_clients=0,
                      trust_power=config["trust_power"] if run.arm == "defense" else None,
                      device=device, role="fresh clean baseline")
